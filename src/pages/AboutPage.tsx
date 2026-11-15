@@ -17,7 +17,7 @@ export function AboutPage() {
           <div className="h-48 md:h-64 rounded-xl overflow-hidden">
             <img
               src={about.coverImage}
-              alt="Cover"
+              alt=""
               className="w-full h-full object-cover"
             />
           </div>
@@ -68,44 +68,46 @@ export function AboutPage() {
           </div>
         </section>
 
-        {/* Experience */}
-        <section className="max-w-3xl mx-auto mb-16">
-          <h2 className="text-2xl font-bold mb-6">Experiência</h2>
-          <div className="space-y-8">
-            {about.experience.map((exp, index) => (
-              <motion.div
-                key={index}
-                className="border-l-2 border-primary-500 pl-6"
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <h3 className="text-xl font-semibold">{exp.role}</h3>
-                <p className="text-primary-600 dark:text-primary-400 font-medium">
-                  {exp.company}
-                </p>
-                <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">{exp.period}</p>
-                <p className="text-gray-600 dark:text-gray-400">{exp.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        {about.experience.length > 0 && (
+          <section className="max-w-3xl mx-auto mb-16">
+            <h2 className="text-2xl font-bold mb-6">Experiência</h2>
+            <div className="space-y-8">
+              {about.experience.map((exp, index) => (
+                <motion.div
+                  key={index}
+                  className="border-l-2 border-primary-500 pl-6"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                >
+                  <h3 className="text-xl font-semibold">{exp.role}</h3>
+                  <p className="text-primary-600 dark:text-primary-400 font-medium">
+                    {exp.company}
+                  </p>
+                  <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">{exp.period}</p>
+                  <p className="text-gray-600 dark:text-gray-400">{exp.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+        )}
 
-        {/* Education */}
-        <section className="max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold mb-6">Formação</h2>
-          <div className="space-y-4">
-            {about.education.map((edu, index) => (
-              <div key={index} className="border-l-2 border-primary-500 pl-6">
-                <h3 className="text-xl font-semibold">{edu.degree}</h3>
-                <p className="text-primary-600 dark:text-primary-400 font-medium">
-                  {edu.institution}
-                </p>
-                <p className="text-sm text-gray-500 dark:text-gray-500">{edu.period}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {about.education.length > 0 && (
+          <section className="max-w-3xl mx-auto">
+            <h2 className="text-2xl font-bold mb-6">Formação</h2>
+            <div className="space-y-4">
+              {about.education.map((edu, index) => (
+                <div key={index} className="border-l-2 border-primary-500 pl-6">
+                  <h3 className="text-xl font-semibold">{edu.degree}</h3>
+                  <p className="text-primary-600 dark:text-primary-400 font-medium">
+                    {edu.institution}
+                  </p>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">{edu.period}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </motion.div>
     </div>
   )

@@ -1,46 +1,43 @@
 {
-  "name": "Seu Nome",
-  "role": "Desenvolvedor(a) Full Stack",
-  "tagline": "Transformando ideias em experiências digitais incríveis ✨",
-  "avatar": "https://i.pravatar.cc/300?img=47",
-  "coverImage": "https://picsum.photos/seed/devworkspace/1200/400",
+  "name": "Wagner",
+  "role": "Desenvolvedor Full Stack | Java e React",
+  "tagline": "Desenvolvo aplicações web com Java, Spring e React, com atenção às regras de negócio, à clareza do código e à experiência de uso.",
+  "avatar": "/images/avatar-w.svg",
+  "coverImage": "/images/cover.svg",
   "bio": [
-    "Sou apaixonado(a) por tecnologia e por criar soluções que fazem diferença na vida das pessoas. Com experiência em desenvolvimento web, busco sempre entregar código limpo e experiências memoráveis.",
-    "Quando não estou programando, gosto de explorar novas tecnologias, contribuir com projetos open source e compartilhar conhecimento com a comunidade."
+    "Meu foco é o desenvolvimento de aplicações web, conectando interfaces em React e TypeScript a serviços e regras de negócio em Java e Spring.",
+    "Nos meus projetos, procuro equilibrar soluções simples, organização do código e interfaces bem cuidadas. Tenho interesse em integração de sistemas, persistência de dados e testes que ajudem a verificar o comportamento das aplicações."
   ],
   "skills": [
     {
       "category": "Frontend",
-      "items": ["React", "TypeScript", "Tailwind CSS", "Next.js", "Vue.js"]
+      "items": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Tailwind CSS"
+      ]
     },
     {
-      "category": "Backend",
-      "items": ["Node.js", "Express", "PostgreSQL", "MongoDB", "REST APIs"]
+      "category": "Backend e dados",
+      "items": [
+        "Java",
+        "Spring Boot",
+        "APIs REST",
+        "PostgreSQL"
+      ]
     },
     {
-      "category": "Ferramentas",
-      "items": ["Git", "Docker", "AWS", "CI/CD", "Figma"]
+      "category": "Ferramentas e qualidade",
+      "items": [
+        "Git",
+        "Docker",
+        "Testes automatizados"
+      ]
     }
   ],
-  "experience": [
-    {
-      "company": "Empresa A",
-      "role": "Desenvolvedor(a) Senior",
-      "period": "2023 - Presente",
-      "description": "Desenvolvimento de aplicações web com React e Node.js, liderando equipes e definindo arquiteturas."
-    },
-    {
-      "company": "Empresa B",
-      "role": "Desenvolvedor(a) Pleno",
-      "period": "2020 - 2023",
-      "description": "Atuação em projetos full-stack com foco em experiência do usuário e performance."
-    }
-  ],
-  "education": [
-    {
-      "institution": "Universidade X",
-      "degree": "Ciência da Computação",
-      "period": "2016 - 2020"
-    }
-  ]
+  "experience": [],
+  "education": []
 }

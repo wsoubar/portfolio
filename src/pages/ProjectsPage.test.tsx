@@ -94,3 +94,13 @@ describe('ProjectsPage', () => {
     expect(screen.getByText('Node Project')).toBeInTheDocument()
   })
 })
+
+describe('ProjectsPage without approved projects', () => {
+  it('shows the preparation message without filters or fake cards', () => {
+    useProjectsStore.setState({ projects: [], activeTag: null })
+    render(<BrowserRouter><ProjectsPage /></BrowserRouter>)
+    expect(screen.getByText('Projetos em preparação para apresentação.')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Todos' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/Nenhum projeto encontrado/)).not.toBeInTheDocument()
+  })
+})

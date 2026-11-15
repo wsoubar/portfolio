@@ -1,3 +1,4 @@
+import { ProjectImage } from '../components/ui/ProjectImage'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Badge } from '../components/ui/Badge'
@@ -46,17 +47,13 @@ export function ProjectDetailPage() {
 
         {/* Imagem */}
         <div className="rounded-xl overflow-hidden mb-8 shadow-lg">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full aspect-video object-cover"
-          />
+          <ProjectImage project={project} />
         </div>
 
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-500 mb-3">
-            <span>{project.year}</span>
+            {project.year && <span>{project.year}</span>}
           </div>
           <h1 className="text-4xl font-bold mb-4">{project.title}</h1>
           <p className="text-xl text-gray-600 dark:text-gray-400">{project.description}</p>

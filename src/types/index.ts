@@ -4,11 +4,11 @@ export interface Project {
   description: string
   longDescription: string
   tags: string[]
-  image: string
+  image?: string
   liveUrl?: string
   repoUrl?: string
   featured: boolean
-  year: string
+  year?: string
 }
 
 export interface About {

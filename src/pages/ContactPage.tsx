@@ -4,6 +4,8 @@ import { useSocials } from '../hooks/useAbout'
 
 export function ContactPage() {
   const socials = useSocials()
+  const email = socials.find((social) => social.url.startsWith('mailto:'))
+  const emailAddress = email?.url.slice(7).split('?')[0]
 
   return (
     <div className="container mx-auto px-4 py-16">
@@ -15,8 +17,9 @@ export function ContactPage() {
       >
         <h1 className="text-4xl font-bold mb-4">Vamos conversar?</h1>
         <p className="text-xl text-gray-600 dark:text-gray-400 mb-12">
-          Estou sempre aberto a novas oportunidades e colaborações. Entre em contato por uma das
-          redes abaixo.
+          {socials.length > 0
+            ? 'Para conversar sobre desenvolvimento de aplicações web, utilize um dos canais abaixo.'
+            : 'Os canais de contato serão disponibilizados em breve.'}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -32,18 +35,20 @@ export function ContactPage() {
           ))}
         </div>
 
-        <div className="mt-16 p-8 bg-white dark:bg-gray-800 rounded-xl shadow-md">
-          <h2 className="text-2xl font-bold mb-4">Prefere email?</h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-6">
-            Você pode me enviar uma mensagem diretamente para:
-          </p>
-          <a
-            href="mailto:seu@email.com"
-            className="text-2xl text-primary-600 dark:text-primary-400 font-semibold hover:underline"
-          >
-            seu@email.com
-          </a>
-        </div>
+        {email && (
+          <div className="mt-16 p-8 bg-white dark:bg-gray-800 rounded-xl shadow-md">
+            <h2 className="text-2xl font-bold mb-4">Prefere email?</h2>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
+              Você pode me enviar uma mensagem diretamente para:
+            </p>
+            <a
+              href={email.url}
+              className="text-2xl text-primary-600 dark:text-primary-400 font-semibold hover:underline"
+            >
+              {emailAddress}
+            </a>
+          </div>
+        )}
       </motion.div>
     </div>
   )

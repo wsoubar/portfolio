@@ -89,3 +89,16 @@ describe('ProjectCard', () => {
     expect(link).toHaveAttribute('href', '/projetos/test-project')
   })
 })
+
+describe('ProjectCard', () => {
+  it('links to a project with a neutral cover and no invented date', () => {
+    render(<BrowserRouter><ProjectCard project={{
+      id: 'sample', title: 'Projeto de teste', description: 'Resumo',
+      longDescription: 'Descrição', tags: ['React'], featured: false,
+    }} /></BrowserRouter>)
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/projetos/sample')
+    expect(screen.getByRole('heading', { name: 'Projeto de teste' })).toBeInTheDocument()
+    expect(screen.queryByRole('img')).not.toBeInTheDocument()
+    expect(screen.queryByText(/^\d{4}$/)).not.toBeInTheDocument()
+  })
+})

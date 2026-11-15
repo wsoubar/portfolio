@@ -10,7 +10,7 @@ describe('HomePage', () => {
         <HomePage />
       </BrowserRouter>
     )
-    expect(screen.getByText(/Seu Nome/)).toBeInTheDocument()
+    expect(screen.getByText(/^Wagner$/)).toBeInTheDocument()
   })
 
   it('renders about preview section', () => {

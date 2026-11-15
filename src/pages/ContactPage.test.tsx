@@ -1,36 +1,36 @@
 import { render, screen } from '@testing-library/react'
-import { BrowserRouter } from 'react-router-dom'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ContactPage } from './ContactPage'
-import { describe, it, expect } from 'vitest'
+import { useSocials } from '../hooks/useAbout'
+
+vi.mock('../hooks/useAbout', () => ({ useSocials: vi.fn() }))
 
 describe('ContactPage', () => {
-  it('renders page title', () => {
-    render(
-      <BrowserRouter>
-        <ContactPage />
-      </BrowserRouter>
-    )
-    expect(screen.getByText(/Vamos conversar/i)).toBeInTheDocument()
+  beforeEach(() => vi.mocked(useSocials).mockReturnValue([]))
+
+  it('shows a useful empty state without invented contacts', () => {
+    render(<ContactPage />)
+    expect(screen.getByRole('heading', { name: /Vamos conversar/ })).toBeInTheDocument()
+    expect(screen.getByText(/canais de contato serão disponibilizados/)).toBeInTheDocument()
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Prefere email/)).not.toBeInTheDocument()
   })
 
-  it('renders social links', () => {
-    render(
-      <BrowserRouter>
-        <ContactPage />
-      </BrowserRouter>
-    )
-    expect(screen.getByText('GitHub')).toBeInTheDocument()
-    expect(screen.getByText('LinkedIn')).toBeInTheDocument()
-    expect(screen.getByText('Email')).toBeInTheDocument()
-    expect(screen.getByText('Twitter')).toBeInTheDocument()
+  it('derives the email address and action from the configured contact', () => {
+    vi.mocked(useSocials).mockReturnValue([
+      { label: 'Email', url: 'mailto:contato@example.org?subject=Portfolio', icon: 'email' },
+    ])
+    render(<ContactPage />)
+    expect(screen.getByRole('link', { name: 'contato@example.org' }))
+      .toHaveAttribute('href', 'mailto:contato@example.org?subject=Portfolio')
   })
 
-  it('renders email contact section', () => {
-    render(
-      <BrowserRouter>
-        <ContactPage />
-      </BrowserRouter>
-    )
-    expect(screen.getByText(/Prefere email/i)).toBeInTheDocument()
+  it('shows social links without an email section when no email is configured', () => {
+    vi.mocked(useSocials).mockReturnValue([
+      { label: 'GitHub', url: 'https://github.com/example', icon: 'github' },
+    ])
+    render(<ContactPage />)
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/example')
+    expect(screen.queryByText(/Prefere email/)).not.toBeInTheDocument()
   })
 })

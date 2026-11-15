@@ -1,60 +1,103 @@
 [
   {
-    "id": "projeto-1",
-    "title": "E-commerce Moderno",
-    "description": "Plataforma completa de e-commerce com painel administrativo.",
-    "longDescription": "Uma plataforma de e-commerce desenvolvida com React, Node.js e PostgreSQL. Inclui sistema de autenticação, carrinho de compras, checkout com integração de pagamento e painel administrativo completo.",
-    "tags": ["React", "Node.js", "PostgreSQL", "Stripe"],
-    "image": "https://picsum.photos/seed/ecommerce/600/400",
-    "liveUrl": "https://exemplo.com",
-    "repoUrl": "https://github.com/seu-usuario/projeto",
-    "featured": true,
-    "year": "2024"
+    "id": "nexo-hefesto",
+    "title": "Nexo / Hefesto",
+    "description": "Gestão de projetos e bugs com backend Java e diferentes interfaces web.",
+    "longDescription": "Uma aplicação voltada à organização de projetos e ao acompanhamento de bugs. A linha de evolução Nexo/Hefesto explora regras de negócio em Java e Spring Boot, persistência em PostgreSQL e interfaces com React e Thymeleaf.",
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "React",
+      "Thymeleaf"
+    ],
+    "featured": true
   },
   {
-    "id": "projeto-2",
-    "title": "App de Tarefas",
-    "description": "Aplicativo de gerenciamento de tarefas com drag and drop.",
-    "longDescription": "Aplicação de produtividade inspirada no Trello, com quadros Kanban, drag and drop, etiquetas, prazos e notificações. Desenvolvido com foco em UX e performance.",
-    "tags": ["React", "TypeScript", "Tailwind", "DnD"],
-    "image": "https://picsum.photos/seed/taskapp/600/400",
-    "liveUrl": "https://exemplo.com",
-    "repoUrl": "https://github.com/seu-usuario/projeto",
-    "featured": true,
-    "year": "2024"
+    "id": "a-seita",
+    "title": "A Seita",
+    "description": "Aplicação para RPG com perfis, personagens e feed.",
+    "longDescription": "Projeto voltado à interação em torno de RPG, reunindo perfis, personagens e publicações em um feed. A interface utiliza React e TypeScript, com integração ao Supabase. O trabalho inclui apresentação de conteúdo, organização dos perfis e fluxos de interação.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Supabase"
+    ],
+    "featured": false
   },
   {
-    "id": "projeto-3",
-    "title": "API REST",
-    "description": "API robusta com autenticação JWT e documentação Swagger.",
-    "longDescription": "API RESTful desenvolvida com Node.js e Express, com autenticação JWT, validação de dados, testes automatizados e documentação completa com Swagger.",
-    "tags": ["Node.js", "Express", "JWT", "Swagger"],
-    "image": "https://picsum.photos/seed/api-rest/600/400",
-    "repoUrl": "https://github.com/seu-usuario/projeto",
-    "featured": false,
-    "year": "2023"
+    "id": "mathapp",
+    "title": "MathApp",
+    "description": "Calculadoras com formulários, validações e apresentação de resultados.",
+    "longDescription": "Aplicação de calculadoras desenvolvida com Next.js, React e TypeScript. O projeto explora formulários reutilizáveis, validação de entradas e apresentação dos resultados e da memória de cálculo. Os módulos trabalhistas e tributários estão em desenvolvimento e exigem validação específica antes do uso como referência legal ou fiscal.",
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript"
+    ],
+    "featured": true
   },
   {
-    "id": "projeto-4",
-    "title": "Dashboard Analytics",
-    "description": "Dashboard interativo com gráficos em tempo real.",
-    "longDescription": "Dashboard para visualização de dados em tempo real com gráficos interativos, filtros avançados e exportação de relatórios. Interface responsiva e acessível.",
-    "tags": ["React", "TypeScript", "Chart.js", "WebSocket"],
-    "image": "https://picsum.photos/seed/dashboard/600/400",
-    "liveUrl": "https://exemplo.com",
-    "featured": true,
-    "year": "2023"
+    "id": "jubarte",
+    "title": "Jubarte",
+    "description": "Organização financeira com contas e categorias.",
+    "longDescription": "Aplicação de organização financeira com interface React e integração ao Supabase. O projeto reúne organização de contas e categorias, incluindo busca e filtros para facilitar a consulta das categorias.",
+    "tags": [
+      "React",
+      "Supabase"
+    ],
+    "featured": true
   },
   {
-    "id": "projeto-5",
-    "title": "Blog Pessoal",
-    "description": "Blog com CMS headless e suporte a Markdown.",
-    "longDescription": "Blog pessoal desenvolvido com Next.js e um CMS headless, com suporte completo a Markdown, syntax highlighting, SEO otimizado e modo escuro.",
-    "tags": ["Next.js", "TypeScript", "MDX", "Tailwind"],
-    "image": "https://picsum.photos/seed/techblog/600/400",
-    "liveUrl": "https://exemplo.com",
-    "repoUrl": "https://github.com/seu-usuario/projeto",
-    "featured": false,
-    "year": "2023"
+    "id": "block-rush",
+    "title": "Block Rush",
+    "description": "Jogo de blocos em Canvas com motor independente da interface.",
+    "longDescription": "Jogo de encaixe de blocos desenvolvido com React e TypeScript, com renderização em Canvas. O projeto separa o motor de regras da interface e inclui controles por teclado, pontuação, áudio e persistência local de preferências e recordes.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Canvas",
+      "Vite",
+      "Vitest"
+    ],
+    "featured": false
+  },
+  {
+    "id": "neon-district",
+    "title": "Neon District",
+    "description": "Jogo de ação em Phaser com campanha, combate e progressão.",
+    "longDescription": "Um beat ’em up desenvolvido com Phaser e TypeScript. A campanha é organizada em fases e arenas, com sistemas de combate, combos, ondas de inimigos e progressão. O projeto utiliza arte procedural e persistência local de recordes e preferências.",
+    "tags": [
+      "Phaser",
+      "TypeScript",
+      "Vite",
+      "Vitest"
+    ],
+    "featured": false
+  },
+  {
+    "id": "sereno-sudoku",
+    "title": "Sereno Sudoku",
+    "description": "Sudoku com geração de tabuleiros, solução única e partidas salvas.",
+    "longDescription": "Jogo de Sudoku desenvolvido com React e TypeScript. O gerador utiliza contagem de soluções para preservar a solução única dos tabuleiros. A aplicação inclui seleção de dificuldade, temporizador, pausa, persistência local e temas claro e escuro.",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Vitest"
+    ],
+    "featured": false
+  },
+  {
+    "id": "wtop",
+    "title": "wtop",
+    "description": "Monitor de recursos do Linux com interface no terminal.",
+    "longDescription": "Ferramenta em Rust para acompanhar recursos do sistema pelo terminal. A interface apresenta CPU, memória, armazenamento, rede e processos, utilizando informações do Linux em /proc. Painéis e atalhos permitem ajustar a visualização.",
+    "tags": [
+      "Rust",
+      "Linux",
+      "Terminal"
+    ],
+    "featured": false
   }
 ]

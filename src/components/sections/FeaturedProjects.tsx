@@ -17,6 +17,10 @@ export function FeaturedProjects() {
         >
           <h2 className="text-3xl font-bold mb-12 text-center">Projetos em Destaque</h2>
 
+          {featuredProjects.length === 0 && (
+            <p className="text-center text-gray-600 dark:text-gray-400 mb-12">Projetos em preparação para apresentação.</p>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {featuredProjects.map((project, index) => (
               <motion.div

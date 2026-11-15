@@ -10,7 +10,7 @@ describe('AboutPage', () => {
         <AboutPage />
       </BrowserRouter>
     )
-    expect(screen.getByText(/Seu Nome/)).toBeInTheDocument()
+    expect(screen.getByText(/^Wagner$/)).toBeInTheDocument()
   })
 
   it('renders bio section', () => {
@@ -31,21 +31,21 @@ describe('AboutPage', () => {
     expect(screen.getByText(/Habilidades/)).toBeInTheDocument()
   })
 
-  it('renders experience section', () => {
+  it('hides unconfirmed experience', () => {
     render(
       <BrowserRouter>
         <AboutPage />
       </BrowserRouter>
     )
-    expect(screen.getByText(/Experiência/)).toBeInTheDocument()
+    expect(screen.queryByText(/Experiência/)).not.toBeInTheDocument()
   })
 
-  it('renders education section', () => {
+  it('hides unconfirmed education', () => {
     render(
       <BrowserRouter>
         <AboutPage />
       </BrowserRouter>
     )
-    expect(screen.getByText(/Formação/)).toBeInTheDocument()
+    expect(screen.queryByText(/Formação/)).not.toBeInTheDocument()
   })
 })

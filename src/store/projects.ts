@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import type { Project } from '../types'
 import projectsData from '../data/projects.json'
-import { getFromStorage, saveToStorage } from '../utils/storage'
+import { saveToStorage } from '../utils/storage'
 
 interface ProjectsStore {
   projects: Project[]
@@ -12,8 +12,7 @@ interface ProjectsStore {
 }
 
 function getInitialProjects(): Project[] {
-  if (typeof window === 'undefined') return projectsData as Project[]
-  return getFromStorage<Project[]>('projects', projectsData as Project[])
+  return projectsData as Project[]
 }
 
 export const useProjectsStore = create<ProjectsStore>((set, get) => ({

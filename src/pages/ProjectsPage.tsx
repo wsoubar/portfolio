@@ -3,6 +3,7 @@ import { ProjectCard } from '../components/ui/ProjectCard'
 import { useProjectsStore } from '../store/projects'
 
 export function ProjectsPage() {
+  const projects = useProjectsStore((state) => state.projects)
   const activeTag = useProjectsStore((state) => state.activeTag)
   const setActiveTag = useProjectsStore((state) => state.setActiveTag)
   const getFilteredProjects = useProjectsStore((state) => state.getFilteredProjects)
@@ -24,31 +25,33 @@ export function ProjectsPage() {
         </p>
 
         {/* Filtros */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          <button
-            onClick={() => setActiveTag(null)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-              activeTag === null
-                ? 'bg-primary-600 text-white'
-                : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
-            }`}
-          >
-            Todos
-          </button>
-          {allTags.map((tag) => (
+        {projects.length > 0 && (
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
             <button
-              key={tag}
-              onClick={() => setActiveTag(tag)}
+              onClick={() => setActiveTag(null)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                activeTag === tag
+                activeTag === null
                   ? 'bg-primary-600 text-white'
                   : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
               }`}
             >
-              {tag}
+              Todos
             </button>
-          ))}
-        </div>
+            {allTags.map((tag) => (
+              <button
+                key={tag}
+                onClick={() => setActiveTag(tag)}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                  activeTag === tag
+                    ? 'bg-primary-600 text-white'
+                    : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                }`}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Grid de projetos */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -68,14 +71,16 @@ export function ProjectsPage() {
         {filteredProjects.length === 0 && (
           <div className="text-center py-12">
             <p className="text-gray-500 dark:text-gray-400">
-              Nenhum projeto encontrado com essa tag.
+              {projects.length === 0 ? 'Projetos em preparação para apresentação.' : 'Nenhum projeto encontrado com essa tag.'}
             </p>
-            <button
-              onClick={() => setActiveTag(null)}
-              className="mt-4 text-primary-600 dark:text-primary-400 hover:underline"
-            >
-              Ver todos os projetos
-            </button>
+            {projects.length > 0 && (
+              <button
+                onClick={() => setActiveTag(null)}
+                className="mt-4 text-primary-600 dark:text-primary-400 hover:underline"
+              >
+                Ver todos os projetos
+              </button>
+            )}
           </div>
         )}
       </motion.div>

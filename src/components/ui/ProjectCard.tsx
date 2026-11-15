@@ -1,3 +1,4 @@
+import { ProjectImage } from './ProjectImage'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Badge } from '../ui/Badge'
@@ -17,16 +18,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
     >
       <Link to={`/projetos/${project.id}`} className="block">
         <div className="relative overflow-hidden aspect-video bg-gray-100 dark:bg-gray-700">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
+          <ProjectImage project={project} />
         </div>
 
         <div className="p-6">
           <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2">
-            <span>{project.year}</span>
+            {project.year && <span>{project.year}</span>}
           </div>
 
           <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
