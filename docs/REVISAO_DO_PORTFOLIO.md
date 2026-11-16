@@ -8,7 +8,7 @@ A galeria apresenta oito projetos do histórico: Nexo/Hefesto, A Seita, MathApp,
 
 As descrições usam registros anteriores de desenvolvimento, que podem estar desatualizados; esta alteração não revalidou as aplicações de origem. Não atribuem autoria exclusiva, métricas comerciais ou uso em produção. MathApp descreve seus módulos legais como em desenvolvimento.
 
-As capas neutras mostram os títulos. Datas, repositórios e demonstrações foram omitidos por falta de confirmação. Antes de um deploy, revisar os textos, sua participação e as informações que deseja divulgar. Nenhuma visibilidade de repositório foi alterada.
+As capas coloridas mostram os títulos, com uma identidade de cor para cada projeto. Datas, repositórios e demonstrações foram omitidos por falta de confirmação. Antes de um deploy, revisar os textos, sua participação e as informações que deseja divulgar. Nenhuma visibilidade de repositório foi alterada.
 
 ## Informações a confirmar
 
