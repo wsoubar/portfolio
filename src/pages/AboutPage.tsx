@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Avatar } from '../components/ui/Avatar'
+import { SkillIcon } from '../components/ui/SkillIcon'
 import { useAbout } from '../hooks/useAbout'
 
 export function AboutPage() {
@@ -56,9 +57,9 @@ export function AboutPage() {
                   {category.items.map((skill) => (
                     <li
                       key={skill}
-                      className="text-gray-600 dark:text-gray-400 flex items-center gap-2"
+                      className="text-gray-600 dark:text-gray-400 flex min-h-10 items-center gap-3 rounded-lg bg-white px-3 py-2 shadow-sm dark:bg-gray-800"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary-500"></span>
+                      <SkillIcon skill={skill} />
                       {skill}
                     </li>
                   ))}
@@ -67,6 +68,23 @@ export function AboutPage() {
             ))}
           </div>
         </section>
+
+        {about.education.length > 0 && (
+          <section className="max-w-3xl mx-auto mb-16">
+            <h2 className="text-2xl font-bold mb-6">Formação</h2>
+            <div className="space-y-4">
+              {about.education.map((edu, index) => (
+                <div key={index} className="border-l-2 border-primary-500 pl-6">
+                  <h3 className="text-xl font-semibold">{edu.degree}</h3>
+                  <p className="text-primary-600 dark:text-primary-400 font-medium">
+                    {edu.institution}
+                  </p>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">{edu.period}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {about.experience.length > 0 && (
           <section className="max-w-3xl mx-auto mb-16">
@@ -92,22 +110,6 @@ export function AboutPage() {
           </section>
         )}
 
-        {about.education.length > 0 && (
-          <section className="max-w-3xl mx-auto">
-            <h2 className="text-2xl font-bold mb-6">Formação</h2>
-            <div className="space-y-4">
-              {about.education.map((edu, index) => (
-                <div key={index} className="border-l-2 border-primary-500 pl-6">
-                  <h3 className="text-xl font-semibold">{edu.degree}</h3>
-                  <p className="text-primary-600 dark:text-primary-400 font-medium">
-                    {edu.institution}
-                  </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-500">{edu.period}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
       </motion.div>
     </div>
   )

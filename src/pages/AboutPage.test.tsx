@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { BrowserRouter } from 'react-router-dom'
 import { AboutPage } from './AboutPage'
 import { describe, it, expect } from 'vitest'
+import about from '../data/about.json'
 
 describe('AboutPage', () => {
   it('renders page title', () => {
@@ -30,6 +31,11 @@ describe('AboutPage', () => {
       </BrowserRouter>
     )
     expect(screen.getByText(/Habilidades/)).toBeInTheDocument()
+    expect(screen.getByText('Java').closest('li')?.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByText('Liderança técnica')).toBeInTheDocument()
+    for (const skill of about.skills.flatMap((category) => category.items)) {
+      expect(screen.getByText(skill).closest('li')?.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    }
   })
 
   it('exibe a experiência profissional informada', () => {
@@ -50,5 +56,8 @@ describe('AboutPage', () => {
     )
     expect(screen.getByRole('heading', { name: 'Formação' })).toBeInTheDocument()
     expect(screen.getByText('Pós-graduação em Arquitetura e Projetos de Cloud Computing')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Formação' }).compareDocumentPosition(
+      screen.getByRole('heading', { name: 'Experiência' }),
+    ) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 })
