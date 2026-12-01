@@ -1,26 +1,28 @@
 import { NavLink, Link } from 'react-router-dom'
+import { useState } from 'react'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import { useAbout } from '../../hooks/useAbout'
 
 export function Header() {
   const about = useAbout()
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+    <header onKeyDown={(event) => { if (event.key === 'Escape') setMenuOpen(false) }} className="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200/80 dark:border-gray-700 shadow-sm shadow-gray-900/5">
       <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="text-xl font-bold text-gray-900 dark:text-gray-100">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 md:flex-nowrap md:gap-6">
+          <Link to="/" onClick={() => setMenuOpen(false)} className="min-w-0 flex-1 md:flex-none text-base lg:text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100">
             {about.name}
           </Link>
 
-          <nav className="flex items-center gap-6">
+          <nav id="navegacao-principal" aria-label="Navegação principal" onClick={() => setMenuOpen(false)} className={`${menuOpen ? 'flex' : 'hidden'} order-last w-full flex-col items-stretch gap-1 rounded-xl bg-gray-50 p-2 dark:bg-gray-800 text-sm sm:text-base md:order-none md:ml-auto md:flex md:w-auto md:flex-row md:items-center md:gap-2 md:bg-transparent md:p-0 dark:md:bg-transparent`}>
             <NavLink
               to="/"
               className={({ isActive }) =>
-                `transition-colors ${
+                `block rounded-lg px-3 py-2 md:px-2 lg:px-3 font-medium transition-colors ${
                   isActive
-                    ? 'text-primary-600 dark:text-primary-400'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
+                    ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-700 dark:hover:text-white'
                 }`
               }
             >
@@ -29,10 +31,10 @@ export function Header() {
             <NavLink
               to="/sobre"
               className={({ isActive }) =>
-                `transition-colors ${
+                `block rounded-lg px-3 py-2 md:px-2 lg:px-3 font-medium transition-colors ${
                   isActive
-                    ? 'text-primary-600 dark:text-primary-400'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
+                    ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-700 dark:hover:text-white'
                 }`
               }
             >
@@ -41,10 +43,10 @@ export function Header() {
             <NavLink
               to="/projetos"
               className={({ isActive }) =>
-                `transition-colors ${
+                `block rounded-lg px-3 py-2 md:px-2 lg:px-3 font-medium transition-colors ${
                   isActive
-                    ? 'text-primary-600 dark:text-primary-400'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
+                    ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-700 dark:hover:text-white'
                 }`
               }
             >
@@ -53,17 +55,29 @@ export function Header() {
             <NavLink
               to="/contato"
               className={({ isActive }) =>
-                `transition-colors ${
+                `block rounded-lg px-3 py-2 md:px-2 lg:px-3 font-medium transition-colors ${
                   isActive
-                    ? 'text-primary-600 dark:text-primary-400'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100'
+                    ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-700 dark:hover:text-white'
                 }`
               }
             >
               Contato
             </NavLink>
-            <ThemeToggle />
           </nav>
+          <ThemeToggle />
+          <button
+            type="button"
+            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuOpen}
+            aria-controls="navegacao-principal"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700 md:hidden"
+          >
+            <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24">
+              {menuOpen ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
+            </svg>
+          </button>
         </div>
       </div>
     </header>

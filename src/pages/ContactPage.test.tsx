@@ -40,5 +40,6 @@ describe('ContactPage', () => {
     render(<ContactPage />)
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/wagner-de-souza-barbosa-91032739')
     expect(screen.getByRole('link', { name: 'wsoubar@gmail.com' })).toHaveAttribute('href', 'mailto:wsoubar@gmail.com')
+    expect(screen.queryByRole('link', { name: 'Email' })).not.toBeInTheDocument()
   })
 })

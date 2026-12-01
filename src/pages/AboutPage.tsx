@@ -7,7 +7,7 @@ export function AboutPage() {
   const about = useAbout()
 
   return (
-    <div className="container mx-auto px-4 py-16">
+    <div className="container mx-auto px-4 py-12 sm:py-16">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -15,7 +15,7 @@ export function AboutPage() {
       >
         {/* Cover image + Avatar */}
         <div className="relative max-w-3xl mx-auto mb-12">
-          <div className="h-48 md:h-64 rounded-xl overflow-hidden">
+          <div className="h-40 sm:h-48 md:h-64 rounded-2xl overflow-hidden shadow-lg shadow-primary-900/15">
             <img
               src={about.coverImage}
               alt=""
@@ -28,7 +28,7 @@ export function AboutPage() {
         </div>
 
         <div className="pt-8 text-center">
-          <h1 className="text-4xl font-bold mb-2">{about.name}</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">{about.name}</h1>
           <p className="text-xl text-gray-600 dark:text-gray-400 mb-12">
             {about.role}
           </p>
@@ -36,7 +36,7 @@ export function AboutPage() {
 
         {/* Bio */}
         <section className="max-w-3xl mx-auto mb-16">
-          <h2 className="text-2xl font-bold mb-6">Minha História</h2>
+          <h2 className="text-2xl font-bold tracking-tight mb-6">Minha História</h2>
           <div className="space-y-4 text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
             {about.bio.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
@@ -46,7 +46,7 @@ export function AboutPage() {
 
         {/* Skills */}
         <section className="max-w-3xl mx-auto mb-16">
-          <h2 className="text-2xl font-bold mb-6">Habilidades</h2>
+          <h2 className="text-2xl font-bold tracking-tight mb-6">Habilidades</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {about.skills.map((category) => (
               <div key={category.category}>
@@ -57,7 +57,7 @@ export function AboutPage() {
                   {category.items.map((skill) => (
                     <li
                       key={skill}
-                      className="text-gray-600 dark:text-gray-400 flex min-h-10 items-center gap-3 rounded-lg bg-white px-3 py-2 shadow-sm dark:bg-gray-800"
+                      className="text-gray-700 dark:text-gray-200 flex min-h-12 items-center gap-3 rounded-xl border border-gray-200 bg-white px-3 py-2 shadow-sm dark:border-gray-700 dark:bg-gray-800"
                     >
                       <SkillIcon skill={skill} />
                       {skill}
@@ -71,15 +71,15 @@ export function AboutPage() {
 
         {about.education.length > 0 && (
           <section className="max-w-3xl mx-auto mb-16">
-            <h2 className="text-2xl font-bold mb-6">Formação</h2>
+            <h2 className="text-2xl font-bold tracking-tight mb-6">Formação</h2>
             <div className="space-y-4">
               {about.education.map((edu, index) => (
-                <div key={index} className="border-l-2 border-primary-500 pl-6">
+                <div key={index} className="border-l-2 border-accent/60 pl-5 sm:pl-6 dark:border-accent-light/70">
                   <h3 className="text-xl font-semibold">{edu.degree}</h3>
                   <p className="text-primary-600 dark:text-primary-400 font-medium">
                     {edu.institution}
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-500">{edu.period}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{edu.period}</p>
                 </div>
               ))}
             </div>
@@ -88,12 +88,12 @@ export function AboutPage() {
 
         {about.experience.length > 0 && (
           <section className="max-w-3xl mx-auto mb-16">
-            <h2 className="text-2xl font-bold mb-6">Experiência</h2>
+            <h2 className="text-2xl font-bold tracking-tight mb-6">Experiência</h2>
             <div className="space-y-8">
               {about.experience.map((exp, index) => (
                 <motion.div
                   key={index}
-                  className="border-l-2 border-primary-500 pl-6"
+                  className="border-l-2 border-accent/60 pl-5 sm:pl-6 dark:border-accent-light/70"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -102,7 +102,7 @@ export function AboutPage() {
                   <p className="text-primary-600 dark:text-primary-400 font-medium">
                     {exp.company}
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-500 mb-2">{exp.period}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{exp.period}</p>
                   <p className="text-gray-600 dark:text-gray-400">{exp.description}</p>
                 </motion.div>
               ))}

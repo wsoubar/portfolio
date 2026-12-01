@@ -11,26 +11,26 @@ interface ProjectCardProps {
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <motion.div
-      className="group relative overflow-hidden rounded-xl bg-white dark:bg-gray-800 shadow-md hover:shadow-xl transition-shadow"
+      className="group relative h-full overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm transition-shadow hover:shadow-xl hover:shadow-primary-900/10 dark:border-gray-700 dark:bg-gray-800 dark:hover:shadow-black/25"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <Link to={`/projetos/${project.id}`} className="block">
+      <Link to={`/projetos/${project.id}`} className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary-600">
         <div className="relative overflow-hidden aspect-video bg-gray-100 dark:bg-gray-700">
           <ProjectImage project={project} />
         </div>
 
-        <div className="p-6">
+        <div className="p-6 sm:p-7">
           <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-2">
             {project.year && <span>{project.year}</span>}
           </div>
 
-          <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+          <h3 className="text-xl font-bold tracking-tight mb-2 text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
             {project.title}
           </h3>
 
-          <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+          <p className="text-gray-600 dark:text-gray-300 mb-5 leading-relaxed line-clamp-2">
             {project.description}
           </p>
 

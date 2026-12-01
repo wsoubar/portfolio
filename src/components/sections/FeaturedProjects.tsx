@@ -8,20 +8,20 @@ export function FeaturedProjects() {
   const featuredProjects = projects.filter((p) => p.featured).slice(0, 3)
 
   return (
-    <section className="py-20">
+    <section className="py-14 sm:py-20">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
         >
-          <h2 className="text-3xl font-bold mb-12 text-center">Projetos em Destaque</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-9 text-center">Projetos em Destaque</h2>
 
           {featuredProjects.length === 0 && (
             <p className="text-center text-gray-600 dark:text-gray-400 mb-12">Projetos em preparação para apresentação.</p>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
             {featuredProjects.map((project, index) => (
               <motion.div
                 key={project.id}

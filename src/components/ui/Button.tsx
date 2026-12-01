@@ -11,7 +11,7 @@ interface ButtonProps {
 
 export function Button({ children, href, newTab = true, variant = 'primary', className = '' }: ButtonProps) {
   const baseClasses =
-    'inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all'
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 py-3 font-medium transition-colors'
   const variants = {
     primary: 'bg-primary-600 text-white hover:bg-primary-700',
     secondary: 'bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600',

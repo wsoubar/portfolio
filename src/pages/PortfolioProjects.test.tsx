@@ -38,7 +38,10 @@ describe('Projetos reais do portfólio', () => {
   it('filtra os projetos reais por tecnologia', async () => {
     const user = userEvent.setup()
     render(<MemoryRouter><ProjectsPage /></MemoryRouter>)
+    expect(screen.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'true')
     await user.click(screen.getByRole('button', { name: 'Rust' }))
+    expect(screen.getByRole('button', { name: 'Rust' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'false')
     expect(screen.getByRole('heading', { name: 'wtop' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'MathApp' })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Todos' }))

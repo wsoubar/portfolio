@@ -12,7 +12,7 @@ export function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <div className="container mx-auto px-4 py-16 text-center">
+      <div className="container mx-auto px-4 py-12 sm:py-16 text-center">
         <h1 className="text-4xl font-bold mb-4">Projeto não encontrado</h1>
         <p className="text-gray-600 dark:text-gray-400 mb-8">
           O projeto que você está procurando não existe.
@@ -28,7 +28,7 @@ export function ProjectDetailPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-16">
+    <div className="container mx-auto px-4 py-12 sm:py-16">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -46,16 +46,16 @@ export function ProjectDetailPage() {
         </Link>
 
         {/* Imagem */}
-        <div className="rounded-xl overflow-hidden mb-8 shadow-lg">
+        <div className="rounded-2xl overflow-hidden mb-8 shadow-lg shadow-gray-900/10 dark:shadow-black/25">
           <ProjectImage project={project} compact />
         </div>
 
         {/* Header */}
         <div className="mb-8">
-          <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-500 mb-3">
+          <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-3">
             {project.year && <span>{project.year}</span>}
           </div>
-          <h1 className="text-4xl font-bold mb-4">{project.title}</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">{project.title}</h1>
           <p className="text-xl text-gray-600 dark:text-gray-400">{project.description}</p>
         </div>
 
@@ -69,7 +69,7 @@ export function ProjectDetailPage() {
         </div>
 
         {/* Descrição completa */}
-        <div className="prose prose-lg dark:prose-invert max-w-none mb-8">
+        <div className="max-w-none mb-8 rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800">
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-lg">
             {project.longDescription}
           </p>

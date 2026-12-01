@@ -13,26 +13,27 @@ export function ProjectsPage() {
   const allTags = getAllTags()
 
   return (
-    <div className="container mx-auto px-4 py-16">
+    <div className="container mx-auto px-4 py-12 sm:py-16">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <h1 className="text-4xl font-bold mb-4 text-center">Projetos</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4 text-center">Projetos</h1>
         <p className="text-xl text-gray-600 dark:text-gray-400 text-center mb-12">
           Conheça alguns dos meus trabalhos
         </p>
 
         {/* Filtros */}
         {projects.length > 0 && (
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
+          <div className="mx-auto mb-12 flex max-w-4xl flex-wrap justify-center gap-2 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
             <button
               onClick={() => setActiveTag(null)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+              aria-pressed={activeTag === null}
+              className={`min-h-11 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 activeTag === null
                   ? 'bg-primary-600 text-white'
-                  : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                  : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
               }`}
             >
               Todos
@@ -41,10 +42,11 @@ export function ProjectsPage() {
               <button
                 key={tag}
                 onClick={() => setActiveTag(tag)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                aria-pressed={activeTag === tag}
+                className={`min-h-11 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                   activeTag === tag
                     ? 'bg-primary-600 text-white'
-                    : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600'
+                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
                 }`}
               >
                 {tag}

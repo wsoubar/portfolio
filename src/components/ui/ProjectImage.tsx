@@ -1,14 +1,14 @@
 import type { Project } from '../../types'
 
 const coverColors: Record<string, string> = {
-  'nexo-hefesto': 'from-blue-950 to-blue-700',
-  'a-seita': 'from-purple-950 to-purple-700',
-  mathapp: 'from-cyan-950 to-cyan-800',
-  jubarte: 'from-indigo-950 to-indigo-700',
-  'block-rush': 'from-orange-950 to-orange-800',
-  'neon-district': 'from-fuchsia-950 to-fuchsia-800',
-  'sereno-sudoku': 'from-sky-950 to-sky-800',
-  wtop: 'from-rose-950 to-rose-800',
+  'nexo-hefesto': 'from-[#152638] to-[#294d70]',
+  'a-seita': 'from-[#302735] to-[#5b425c]',
+  mathapp: 'from-[#203041] to-[#3d6277]',
+  jubarte: 'from-[#1d3041] to-[#345569]',
+  'block-rush': 'from-[#3b3024] to-[#765439]',
+  'neon-district': 'from-[#302636] to-[#634658]',
+  'sereno-sudoku': 'from-[#29313c] to-[#526777]',
+  wtop: 'from-[#352b2b] to-[#674a42]',
 }
 
 export function ProjectImage({ project, compact = false }: { project: Project; compact?: boolean }) {
