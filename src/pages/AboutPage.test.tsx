@@ -10,7 +10,8 @@ describe('AboutPage', () => {
         <AboutPage />
       </BrowserRouter>
     )
-    expect(screen.getByText(/^Wagner$/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Wagner de Souza Barbosa' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Wagner de Souza Barbosa' })).toHaveAttribute('src', '/images/avatar-wagner.png')
   })
 
   it('renders bio section', () => {
@@ -31,21 +32,23 @@ describe('AboutPage', () => {
     expect(screen.getByText(/Habilidades/)).toBeInTheDocument()
   })
 
-  it('hides unconfirmed experience', () => {
+  it('exibe a experiência profissional informada', () => {
     render(
       <BrowserRouter>
         <AboutPage />
       </BrowserRouter>
     )
-    expect(screen.queryByText(/Experiência/)).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Experiência' })).toBeInTheDocument()
+    expect(screen.getByText('Capgemini')).toBeInTheDocument()
   })
 
-  it('hides unconfirmed education', () => {
+  it('exibe a formação informada', () => {
     render(
       <BrowserRouter>
         <AboutPage />
       </BrowserRouter>
     )
-    expect(screen.queryByText(/Formação/)).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Formação' })).toBeInTheDocument()
+    expect(screen.getByText('Pós-graduação em Arquitetura e Projetos de Cloud Computing')).toBeInTheDocument()
   })
 })

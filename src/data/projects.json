@@ -1,9 +1,11 @@
 [
   {
     "id": "nexo-hefesto",
-    "title": "Nexo / Hefesto",
+    "title": "BugFlow",
+    "liveUrl": "https://bugflow.wsoubar.com.br/",
+    "repoUrl": "https://github.com/wsoubar/bugflow",
     "description": "Gestão de projetos e bugs com backend Java e diferentes interfaces web.",
-    "longDescription": "Uma aplicação voltada à organização de projetos e ao acompanhamento de bugs. A linha de evolução Nexo/Hefesto explora regras de negócio em Java e Spring Boot, persistência em PostgreSQL e interfaces com React e Thymeleaf.",
+    "longDescription": "Uma aplicação voltada à organização de projetos e ao acompanhamento de bugs. O projeto explora regras de negócio em Java e Spring Boot, persistência em PostgreSQL e interfaces com React e Thymeleaf.",
     "tags": [
       "Java",
       "Spring Boot",
@@ -16,6 +18,8 @@
   {
     "id": "a-seita",
     "title": "A Seita",
+    "liveUrl": "https://wsoubar.github.io/aseita",
+    "repoUrl": "https://github.com/wsoubar/aseita",
     "description": "Aplicação para RPG com perfis, personagens e feed.",
     "longDescription": "Projeto voltado à interação em torno de RPG, reunindo perfis, personagens e publicações em um feed. A interface utiliza React e TypeScript, com integração ao Supabase. O trabalho inclui apresentação de conteúdo, organização dos perfis e fluxos de interação.",
     "tags": [
@@ -28,6 +32,8 @@
   {
     "id": "mathapp",
     "title": "MathApp",
+    "liveUrl": "https://mathapp-nine.vercel.app/",
+    "repoUrl": "https://github.com/wsoubar/mathapp",
     "description": "Calculadoras com formulários, validações e apresentação de resultados.",
     "longDescription": "Aplicação de calculadoras desenvolvida com Next.js, React e TypeScript. O projeto explora formulários reutilizáveis, validação de entradas e apresentação dos resultados e da memória de cálculo. Os módulos trabalhistas e tributários estão em desenvolvimento e exigem validação específica antes do uso como referência legal ou fiscal.",
     "tags": [
@@ -40,6 +46,8 @@
   {
     "id": "jubarte",
     "title": "Jubarte",
+    "liveUrl": "https://wsoubar.github.io/jubarte",
+    "repoUrl": "https://github.com/wsoubar/jubarte",
     "description": "Organização financeira com contas e categorias.",
     "longDescription": "Aplicação de organização financeira com interface React e integração ao Supabase. O projeto reúne organização de contas e categorias, incluindo busca e filtros para facilitar a consulta das categorias.",
     "tags": [
@@ -78,6 +86,7 @@
   {
     "id": "sereno-sudoku",
     "title": "Sereno Sudoku",
+    "repoUrl": "https://github.com/wsoubar/sodoku",
     "description": "Sudoku com geração de tabuleiros, solução única e partidas salvas.",
     "longDescription": "Jogo de Sudoku desenvolvido com React e TypeScript. O gerador utiliza contagem de soluções para preservar a solução única dos tabuleiros. A aplicação inclui seleção de dificuldade, temporizador, pausa, persistência local e temas claro e escuro.",
     "tags": [

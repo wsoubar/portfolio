@@ -36,7 +36,7 @@ export function Hero() {
         </p>
 
         <div className="flex flex-wrap justify-center gap-4">
-          <Button href="/projetos" variant="primary">
+          <Button href="/projetos" variant="primary" newTab={false}>
             Ver Projetos
           </Button>
           <Button href="/contato" variant="secondary">

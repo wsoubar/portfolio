@@ -20,8 +20,9 @@ describe('ProjectDetailPage', () => {
     renderDetail()
     expect(screen.getByRole('heading', { name: 'Projeto de teste' })).toBeInTheDocument()
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
-    expect(screen.getAllByRole('link')).toHaveLength(1)
-    expect(screen.getByRole('link', { name: /Voltar/ })).toHaveAttribute('href', '/projetos')
+    const backLinks = screen.getAllByRole('link', { name: /Voltar/ })
+    expect(backLinks).toHaveLength(2)
+    backLinks.forEach((link) => expect(link).toHaveAttribute('href', '/projetos'))
   })
 
   it('renders confirmed external actions and year when provided', () => {

@@ -8,7 +8,7 @@ import { ProjectsPage } from './ProjectsPage'
 import { ProjectDetailPage } from './ProjectDetailPage'
 import { HomePage } from './HomePage'
 
-const titles = ['Nexo / Hefesto', 'A Seita', 'MathApp', 'Jubarte', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'wtop']
+const titles = ['BugFlow', 'A Seita', 'MathApp', 'Jubarte', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'wtop']
 
 beforeEach(() => useProjectsStore.setState({ projects, activeTag: null }))
 
@@ -25,7 +25,10 @@ describe('Projetos reais do portfólio', () => {
 
   it('mantém os três destaques de aplicações web na página inicial', () => {
     render(<MemoryRouter><HomePage /></MemoryRouter>)
-    for (const title of ['Nexo / Hefesto', 'Jubarte', 'MathApp']) {
+    const projectsLink = screen.getByRole('link', { name: 'Ver Projetos' })
+    expect(projectsLink).toHaveAttribute('href', '/projetos')
+    expect(projectsLink).not.toHaveAttribute('target', '_blank')
+    for (const title of ['BugFlow', 'Jubarte', 'MathApp']) {
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
     }
     expect(screen.queryByRole('heading', { name: 'A Seita' })).not.toBeInTheDocument()
@@ -42,14 +45,35 @@ describe('Projetos reais do portfólio', () => {
     expect(screen.getByRole('heading', { name: 'MathApp' })).toBeInTheDocument()
   })
 
-  it('abre os detalhes de cada projeto sem links externos presumidos', () => {
+  it('abre os detalhes e exibe os links externos informados', () => {
     for (const project of projects) {
       render(<MemoryRouter initialEntries={[`/projetos/${project.id}`]}>
         <Routes><Route path="/projetos/:id" element={<ProjectDetailPage />} /></Routes>
       </MemoryRouter>)
       expect(screen.getByRole('heading', { name: project.title })).toBeInTheDocument()
       expect(screen.getByText(project.longDescription)).toBeInTheDocument()
-      expect(screen.queryByRole('link', { name: /Ver Demo|Ver Código/ })).not.toBeInTheDocument()
+      const backLinks = screen.getAllByRole('link', { name: 'Voltar para projetos' })
+      expect(backLinks).toHaveLength(2)
+      expect(backLinks[1]).toHaveAttribute('href', '/projetos')
+      if (project.id === 'mathapp') {
+        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://mathapp-nine.vercel.app/')
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/mathapp')
+      } else if (project.id === 'nexo-hefesto') {
+        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://bugflow.wsoubar.com.br/')
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/bugflow')
+      } else if (project.id === 'jubarte') {
+        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/jubarte')
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/jubarte')
+      } else if (project.id === 'a-seita') {
+        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/aseita')
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/aseita')
+      } else if (project.id === 'sereno-sudoku') {
+        expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/sodoku')
+      } else {
+        expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
+        expect(screen.queryByRole('link', { name: 'Ver Código' })).not.toBeInTheDocument()
+      }
       cleanup()
     }
   })

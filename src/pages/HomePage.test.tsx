@@ -10,7 +10,8 @@ describe('HomePage', () => {
         <HomePage />
       </BrowserRouter>
     )
-    expect(screen.getByText(/^Wagner$/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Wagner de Souza Barbosa' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Wagner de Souza Barbosa' })).toHaveAttribute('src', '/images/avatar-wagner.png')
   })
 
   it('renders about preview section', () => {

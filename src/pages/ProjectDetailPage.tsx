@@ -47,7 +47,7 @@ export function ProjectDetailPage() {
 
         {/* Imagem */}
         <div className="rounded-xl overflow-hidden mb-8 shadow-lg">
-          <ProjectImage project={project} />
+          <ProjectImage project={project} compact />
         </div>
 
         {/* Header */}
@@ -94,6 +94,15 @@ export function ProjectDetailPage() {
             </Button>
           )}
         </div>
+        <Link
+          to="/projetos"
+          className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 mt-8 transition-colors"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+          </svg>
+          Voltar para projetos
+        </Link>
       </motion.div>
     </div>
   )

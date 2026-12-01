@@ -1,43 +1,142 @@
 {
-  "name": "Wagner",
-  "role": "Desenvolvedor Full Stack | Java e React",
-  "tagline": "Desenvolvo aplicações web com Java, Spring e React, com atenção às regras de negócio, à clareza do código e à experiência de uso.",
-  "avatar": "/images/avatar-w.svg",
+  "name": "Wagner de Souza Barbosa",
+  "role": "Arquiteto de Sistemas | Java e Spring Boot",
+  "tagline": "Arquitetura, integração e modernização de aplicações, com atenção às regras de negócio e à qualidade das soluções.",
+  "avatar": "/images/avatar-wagner.png",
   "coverImage": "/images/cover.svg",
   "bio": [
-    "Meu foco é o desenvolvimento de aplicações web, conectando interfaces em React e TypeScript a serviços e regras de negócio em Java e Spring.",
-    "Nos meus projetos, procuro equilibrar soluções simples, organização do código e interfaces bem cuidadas. Tenho interesse em integração de sistemas, persistência de dados e testes que ajudem a verificar o comportamento das aplicações."
+    "Sou arquiteto de sistemas com mais de 25 anos de experiência em TI, com atuação em Java, integração de sistemas e liderança técnica. Participei da entrega de aplicações corporativas em produção, orientando equipes e revisando implementações.",
+    "Atuo na modernização de sistemas legados, com levantamento de aplicações e dependências e apoio à definição da arquitetura futura. Minha experiência inclui Spring, SOA, mensageria com IBM MQ e bancos de dados relacionais, além de projetos com equipes dos Estados Unidos e da Índia.",
+    "Utilizo IA generativa como apoio à análise de código, implementação e documentação, com revisão técnica dos resultados. Também desenvolvo projetos pessoais e sou pós-graduado em Arquitetura e Projetos de Cloud Computing."
   ],
   "skills": [
     {
-      "category": "Frontend",
+      "category": "Arquitetura e integração",
       "items": [
-        "React",
-        "TypeScript",
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "Tailwind CSS"
+        "Arquitetura de sistemas",
+        "Modernização de sistemas legados",
+        "Integração de sistemas",
+        "IBM MQ",
+        "Web Services"
       ]
     },
     {
-      "category": "Backend e dados",
+      "category": "Desenvolvimento",
       "items": [
         "Java",
         "Spring Boot",
-        "APIs REST",
-        "PostgreSQL"
+        "React",
+        "TypeScript",
+        "Bancos de dados relacionais"
       ]
     },
     {
-      "category": "Ferramentas e qualidade",
+      "category": "Práticas e ferramentas",
       "items": [
+        "Liderança técnica",
+        "Modelagem UML",
         "Git",
         "Docker",
-        "Testes automatizados"
+        "IA generativa"
       ]
     }
   ],
-  "experience": [],
-  "education": []
+  "experience": [
+    {
+      "company": "Capgemini",
+      "role": "Arquiteto de sistema",
+      "period": "novembro de 2021 – atual",
+      "description": "Modernização de sistemas legados, liderança técnica em migrações para WebSphere 9 e adequação ao CNPJ alfanumérico, além de análise e documentação com apoio de IA."
+    },
+    {
+      "company": "Proxxi Tecnologia",
+      "role": "Analista de sistemas",
+      "period": "janeiro de 2021 – novembro de 2021",
+      "description": "Sustentação de aplicações Java em produção na Bradesco Seguros."
+    },
+    {
+      "company": "TIVIT",
+      "role": "Analista de sistemas sênior",
+      "period": "julho de 2019 – janeiro de 2021",
+      "description": "Sustentação de aplicações em produção, principalmente Java, na Bradesco Seguros."
+    },
+    {
+      "company": "MJV Technology & Innovation Brasil",
+      "role": "Analista de sistemas sênior",
+      "period": "outubro de 2013 – julho de 2019",
+      "description": "Análise, desenvolvimento e liderança técnica em sistemas corporativos e aplicativos móveis, com integrações e mensageria."
+    },
+    {
+      "company": "Hyper Consultoria",
+      "role": "Analista de Sistema",
+      "period": "fevereiro de 2012 – setembro de 2013",
+      "description": "Desenvolvimento de solução de informações gerenciais com .NET e Oracle PL/SQL."
+    },
+    {
+      "company": "Peopleware",
+      "role": "Analista de Sistemas",
+      "period": "março de 2011 – dezembro de 2011",
+      "description": "Desenvolvimento e sustentação de integrações com Java, IBM WebSphere MQ e Message Broker."
+    },
+    {
+      "company": "Elumini Outdoing IT",
+      "role": "Arquiteto de integração",
+      "period": "março de 2010 – agosto de 2010",
+      "description": "Liderança técnica e desenvolvimento de integrações para cliente do setor de petróleo e gás."
+    },
+    {
+      "company": "Vertigo Tecnologia",
+      "role": "Analista de sistemas sênior",
+      "period": "novembro de 2006 – março de 2010",
+      "description": "Análise, desenvolvimento, arquitetura e liderança técnica em aplicações e integrações corporativas."
+    },
+    {
+      "company": "DTS Latin America",
+      "role": "Analista de Sistemas",
+      "period": "novembro de 2005 – novembro de 2006",
+      "description": "Análise e desenvolvimento para projeto da IBM nos Estados Unidos, em colaboração com equipes internacionais."
+    },
+    {
+      "company": "Cilix Limited",
+      "role": "Analista de Sistemas",
+      "period": "março de 2005 – setembro de 2005",
+      "description": "Desenvolvimento do sistema de administração pública Sistafe, em Maputo, Moçambique."
+    },
+    {
+      "company": "BRQ Digital Solutions",
+      "role": "Analista de sistemas sênior",
+      "period": "janeiro de 2004 – março de 2005",
+      "description": "Análise e desenvolvimento de integrações e portal corporativo."
+    },
+    {
+      "company": "DBA",
+      "role": "Desenvolvedor de software",
+      "period": "dezembro de 2002 – dezembro de 2003",
+      "description": "Desenvolvimento Java/J2EE, com evolução para liderança técnica e decisões de arquitetura."
+    },
+    {
+      "company": "BRQ",
+      "role": "Analista/Desenvolvedor",
+      "period": "abril de 2001 – dezembro de 2002",
+      "description": "Desenvolvimento de aplicações de e-business e sistemas corporativos com Java/J2EE e IBM WebSphere."
+    },
+    {
+      "company": "ITC",
+      "role": "Programador de computadores",
+      "period": "janeiro de 2000 – março de 2001",
+      "description": "Desenvolvimento de sistemas para os setores público e de varejo."
+    }
+  ],
+  "education": [
+    {
+      "institution": "Estácio",
+      "degree": "Pós-graduação em Arquitetura e Projetos de Cloud Computing",
+      "period": "outubro de 2022 – outubro de 2023"
+    },
+    {
+      "institution": "Estácio",
+      "degree": "Graduação em Análise e Desenvolvimento de Sistemas",
+      "period": "julho de 2019 – dezembro de 2021"
+    }
+  ]
 }

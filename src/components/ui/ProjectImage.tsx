@@ -11,11 +11,12 @@ const coverColors: Record<string, string> = {
   wtop: 'from-rose-950 to-rose-800',
 }
 
-export function ProjectImage({ project }: { project: Project }) {
+export function ProjectImage({ project, compact = false }: { project: Project; compact?: boolean }) {
+  const aspect = compact ? 'aspect-[32/9]' : 'aspect-video'
   return project.image ? (
-    <img src={project.image} alt={project.title} className="w-full aspect-video object-cover" />
+    <img src={project.image} alt={project.title} className={`w-full ${aspect} object-cover`} />
   ) : (
-    <div className={`relative isolate aspect-video flex items-center justify-center overflow-hidden bg-linear-to-br ${coverColors[project.id] ?? 'from-slate-950 to-slate-700'} p-6`}>
+    <div className={`relative isolate ${aspect} flex items-center justify-center overflow-hidden bg-linear-to-br ${coverColors[project.id] ?? 'from-slate-950 to-slate-700'} p-6`}>
       <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full border border-white/15" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-12 h-64 w-64 rounded-full border border-white/10" />
       <span className="relative text-2xl font-semibold text-center text-white tracking-tight">{project.title}</span>

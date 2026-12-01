@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ContactPage } from './ContactPage'
 import { useSocials } from '../hooks/useAbout'
+import socials from '../data/socials.json'
 
 vi.mock('../hooks/useAbout', () => ({ useSocials: vi.fn() }))
 
@@ -32,5 +33,12 @@ describe('ContactPage', () => {
     render(<ContactPage />)
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/example')
     expect(screen.queryByText(/Prefere email/)).not.toBeInTheDocument()
+  })
+
+  it('exibe os canais informados no perfil', () => {
+    vi.mocked(useSocials).mockReturnValue(socials)
+    render(<ContactPage />)
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/wagner-de-souza-barbosa-91032739')
+    expect(screen.getByRole('link', { name: 'wsoubar@gmail.com' })).toHaveAttribute('href', 'mailto:wsoubar@gmail.com')
   })
 })

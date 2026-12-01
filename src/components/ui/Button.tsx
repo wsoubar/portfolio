@@ -4,11 +4,12 @@ import type { ReactNode } from 'react'
 interface ButtonProps {
   children: ReactNode
   href?: string
+  newTab?: boolean
   variant?: 'primary' | 'secondary'
   className?: string
 }
 
-export function Button({ children, href, variant = 'primary', className = '' }: ButtonProps) {
+export function Button({ children, href, newTab = true, variant = 'primary', className = '' }: ButtonProps) {
   const baseClasses =
     'inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all'
   const variants = {
@@ -22,8 +23,8 @@ export function Button({ children, href, variant = 'primary', className = '' }: 
     return (
       <motion.a
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={newTab ? '_blank' : undefined}
+        rel={newTab ? 'noopener noreferrer' : undefined}
         className={classes}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
