@@ -32,7 +32,7 @@
   {
     "id": "mathapp",
     "title": "MathApp",
-    "liveUrl": "https://mathapp-nine.vercel.app/",
+    "liveUrl": "https://wsoubar.github.io/mathapp/",
     "repoUrl": "https://github.com/wsoubar/mathapp",
     "description": "Calculadoras com formulários, validações e apresentação de resultados.",
     "longDescription": "Aplicação de calculadoras desenvolvida com Next.js, React e TypeScript. O projeto explora formulários reutilizáveis, validação de entradas e apresentação dos resultados e da memória de cálculo. Os módulos trabalhistas e tributários estão em desenvolvimento e exigem validação específica antes do uso como referência legal ou fiscal.",

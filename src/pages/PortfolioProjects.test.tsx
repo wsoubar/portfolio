@@ -63,7 +63,7 @@ describe('Projetos reais do portfólio', () => {
       expect(backLinks).toHaveLength(2)
       expect(backLinks[1]).toHaveAttribute('href', '/projetos')
       if (project.id === 'mathapp') {
-        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://mathapp-nine.vercel.app/')
+        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/mathapp/')
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/mathapp')
       } else if (project.id === 'nexo-hefesto') {
         expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://bugflow.wsoubar.com.br/')
