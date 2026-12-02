@@ -53,13 +53,19 @@ describe('ProjectsPage', () => {
     expect(screen.getByText('Node Project')).toBeInTheDocument()
   })
 
-  it('renders filter buttons', () => {
+  it('reveals filter buttons on demand', async () => {
+    const user = userEvent.setup()
     render(
       <BrowserRouter>
         <ProjectsPage />
       </BrowserRouter>
     )
-    expect(screen.getByRole('button', { name: /todos/i })).toBeInTheDocument()
+    const toggle = screen.getByRole('button', { name: /filtros/i })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('button', { name: /^todos$/i })).not.toBeInTheDocument()
+    await user.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('button', { name: /^todos$/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /react/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /node\.js/i })).toBeInTheDocument()
   })
@@ -72,7 +78,8 @@ describe('ProjectsPage', () => {
       </BrowserRouter>
     )
 
-    await user.click(screen.getByRole('button', { name: /react/i }))
+    await user.click(screen.getByRole('button', { name: /filtros/i }))
+    await user.click(screen.getByRole('button', { name: /^react$/i }))
     
     expect(screen.getByText('React Project')).toBeInTheDocument()
     expect(screen.queryByText('Node Project')).not.toBeInTheDocument()
@@ -88,7 +95,8 @@ describe('ProjectsPage', () => {
       </BrowserRouter>
     )
 
-    await user.click(screen.getByRole('button', { name: /todos/i }))
+    await user.click(screen.getByRole('button', { name: /filtros/i }))
+    await user.click(screen.getByRole('button', { name: /^todos$/i }))
     
     expect(screen.getByText('React Project')).toBeInTheDocument()
     expect(screen.getByText('Node Project')).toBeInTheDocument()

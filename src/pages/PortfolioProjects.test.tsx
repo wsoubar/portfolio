@@ -38,12 +38,16 @@ describe('Projetos reais do portfólio', () => {
   it('filtra os projetos reais por tecnologia', async () => {
     const user = userEvent.setup()
     render(<MemoryRouter><ProjectsPage /></MemoryRouter>)
+    await user.click(screen.getByRole('button', { name: /Filtros/ }))
     expect(screen.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'true')
     await user.click(screen.getByRole('button', { name: 'Rust' }))
     expect(screen.getByRole('button', { name: 'Rust' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'false')
     expect(screen.getByRole('heading', { name: 'wtop' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'MathApp' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Filtros/ }))
+    expect(screen.getByRole('button', { name: /Filtros.*Rust/ })).toHaveAttribute('aria-expanded', 'false')
+    await user.click(screen.getByRole('button', { name: /Filtros/ }))
     await user.click(screen.getByRole('button', { name: 'Todos' }))
     expect(screen.getByRole('heading', { name: 'MathApp' })).toBeInTheDocument()
   })
@@ -70,6 +74,12 @@ describe('Projetos reais do portfólio', () => {
       } else if (project.id === 'a-seita') {
         expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/aseita')
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/aseita')
+      } else if (project.id === 'block-rush') {
+        expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/blockrush')
+      } else if (project.id === 'neon-district') {
+        expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/game-2d')
       } else if (project.id === 'sereno-sudoku') {
         expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/sodoku')

@@ -9,8 +9,8 @@ export function Header() {
 
   return (
     <header onKeyDown={(event) => { if (event.key === 'Escape') setMenuOpen(false) }} className="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200/80 dark:border-gray-700 shadow-sm shadow-gray-900/5">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 md:flex-nowrap md:gap-6">
+      <div className="container mx-auto px-4 py-2">
+        <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:min-h-11 md:flex-nowrap md:gap-6">
           <Link to="/" onClick={() => setMenuOpen(false)} className="min-w-0 flex-1 md:flex-none text-base lg:text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100">
             {about.name}
           </Link>

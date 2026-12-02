@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 import { ProjectCard } from '../components/ui/ProjectCard'
 import { useProjectsStore } from '../store/projects'
 
 export function ProjectsPage() {
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const projects = useProjectsStore((state) => state.projects)
   const activeTag = useProjectsStore((state) => state.activeTag)
   const setActiveTag = useProjectsStore((state) => state.setActiveTag)
@@ -26,7 +28,19 @@ export function ProjectsPage() {
 
         {/* Filtros */}
         {projects.length > 0 && (
-          <div className="mx-auto mb-12 flex max-w-4xl flex-wrap justify-center gap-2 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+          <div className="mx-auto mb-12 max-w-4xl rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+            <button
+              type="button"
+              onClick={() => setFiltersOpen(!filtersOpen)}
+              aria-expanded={filtersOpen}
+              aria-controls="project-filters"
+              className="flex min-h-11 w-full items-center justify-between gap-4 text-left font-semibold text-gray-800 dark:text-gray-100"
+            >
+              <span>Filtros <span className="ml-2 text-sm font-normal text-gray-600 dark:text-gray-400">{activeTag ? `Tecnologia: ${activeTag}` : 'Todas as tecnologias'}</span></span>
+              <span aria-hidden="true" className={`text-xl transition-transform ${filtersOpen ? 'rotate-180' : ''}`}>⌄</span>
+            </button>
+            <div id="project-filters" hidden={!filtersOpen}>
+            <div className="flex flex-wrap justify-center gap-2 border-t border-gray-200 pt-4 dark:border-gray-700">
             <button
               onClick={() => setActiveTag(null)}
               aria-pressed={activeTag === null}
@@ -52,6 +66,8 @@ export function ProjectsPage() {
                 {tag}
               </button>
             ))}
+            </div>
+            </div>
           </div>
         )}
 

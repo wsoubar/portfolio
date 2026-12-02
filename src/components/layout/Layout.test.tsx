@@ -1,14 +1,11 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, Link, RouterProvider } from 'react-router-dom'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { Layout } from './Layout'
-
-afterEach(() => vi.restoreAllMocks())
 
 describe('rolagem entre páginas', () => {
   it('volta ao topo ao abrir Sobre a partir da página inicial', async () => {
-    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     const router = createMemoryRouter([{
       path: '/', element: <Layout />, children: [
         { index: true, element: <Link to="/sobre">Saiba mais sobre mim</Link> },
@@ -17,8 +14,11 @@ describe('rolagem entre páginas', () => {
     }], { initialEntries: ['/'] })
 
     render(<RouterProvider router={router} />)
+    const main = screen.getByRole('main')
+    main.scrollTop = 300
     await userEvent.setup().click(screen.getByRole('link', { name: 'Saiba mais sobre mim' }))
     expect(screen.getByRole('heading', { name: 'Página Sobre' })).toBeInTheDocument()
-    expect(scrollTo).toHaveBeenCalledWith(0, 0)
+    expect(main.scrollTop).toBe(0)
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument()
   })
 })

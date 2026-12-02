@@ -59,6 +59,7 @@
   {
     "id": "block-rush",
     "title": "Block Rush",
+    "repoUrl": "https://github.com/wsoubar/blockrush",
     "description": "Jogo de blocos em Canvas com motor independente da interface.",
     "longDescription": "Jogo de encaixe de blocos desenvolvido com React e TypeScript, com renderização em Canvas. O projeto separa o motor de regras da interface e inclui controles por teclado, pontuação, áudio e persistência local de preferências e recordes.",
     "tags": [
@@ -73,6 +74,7 @@
   {
     "id": "neon-district",
     "title": "Neon District",
+    "repoUrl": "https://github.com/wsoubar/game-2d",
     "description": "Jogo de ação em Phaser com campanha, combate e progressão.",
     "longDescription": "Um beat ’em up desenvolvido com Phaser e TypeScript. A campanha é organizada em fases e arenas, com sistemas de combate, combos, ondas de inimigos e progressão. O projeto utiliza arte procedural e persistência local de recordes e preferências.",
     "tags": [

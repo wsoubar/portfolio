@@ -7,10 +7,10 @@ export function Footer() {
   const socials = useSocials()
 
   return (
-    <footer className="mt-auto border-t border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-950">
-      <div className="container mx-auto px-4 py-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-center text-sm leading-relaxed text-gray-600 md:text-left dark:text-gray-400">
+    <footer className="shrink-0 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] dark:border-gray-700 dark:bg-gray-950">
+      <div className="container mx-auto px-4 py-2">
+        <div className="flex flex-col items-center justify-between gap-1 sm:flex-row sm:gap-4">
+          <div className="text-center text-xs leading-snug text-gray-600 sm:text-left dark:text-gray-400">
             © {new Date().getFullYear()} {about.name}. Todos os direitos reservados.
           </div>
 
