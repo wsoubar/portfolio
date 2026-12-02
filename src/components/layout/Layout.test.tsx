@@ -15,10 +15,12 @@ describe('rolagem entre páginas', () => {
 
     render(<RouterProvider router={router} />)
     const main = screen.getByRole('main')
-    main.scrollTop = 300
+    const scrollContainer = main.parentElement!
+    scrollContainer.scrollTop = 300
     await userEvent.setup().click(screen.getByRole('link', { name: 'Saiba mais sobre mim' }))
     expect(screen.getByRole('heading', { name: 'Página Sobre' })).toBeInTheDocument()
-    expect(main.scrollTop).toBe(0)
-    expect(screen.getByRole('contentinfo')).toBeInTheDocument()
+    expect(scrollContainer.scrollTop).toBe(0)
+    expect(scrollContainer).toContainElement(screen.getByRole('contentinfo'))
+    expect(main.nextElementSibling).toBe(screen.getByRole('contentinfo'))
   })
 })

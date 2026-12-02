@@ -6,7 +6,7 @@ import { Footer } from './Footer'
 export function Layout() {
   const { pathname } = useLocation()
   const navigationType = useNavigationType()
-  const mainRef = useRef<HTMLElement>(null)
+  const mainRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (navigationType !== 'POP' && mainRef.current) mainRef.current.scrollTop = 0
@@ -15,10 +15,12 @@ export function Layout() {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-gray-50 dark:bg-gray-900 text-[#233344] dark:text-gray-100">
       <Header />
-      <main ref={mainRef} tabIndex={0} className="min-h-0 flex-1 overflow-y-auto">
-        <Outlet />
-      </main>
-      <Footer />
+      <div ref={mainRef} tabIndex={0} className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }
