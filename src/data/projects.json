@@ -1,5 +1,14 @@
 [
   {
+    "id": "fintech",
+    "title": "Fintech",
+    "repoUrl": "https://github.com/wsoubar/fintech",
+    "description": "Banco digital didático com valores fictícios e Pix interno.",
+    "longDescription": "Projeto pessoal de estudo que simula um banco digital com cadastro, contas, extrato e transferências por Pix interno. A interface Angular se integra a uma API Java com Spring Boot; o projeto também explora segurança, antifraude, eventos e persistência em PostgreSQL. Todas as movimentações utilizam valores fictícios.",
+    "tags": ["Java", "Spring Boot", "Angular", "PostgreSQL", "Kafka", "Redis"],
+    "featured": false
+  },
+  {
     "id": "nexo-hefesto",
     "title": "BugFlow",
     "liveUrl": "https://bugflow.wsoubar.com.br/",

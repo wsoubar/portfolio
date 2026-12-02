@@ -14,3 +14,13 @@ it('uses editorial JSON instead of stale cached demo projects without deleting s
   expect(useProjectsStore.getState().projects).toEqual(projectsData)
   expect(localStorage.getItem('projects')).toBe(cached)
 })
+
+it('includes the educational Fintech project with its repository link', () => {
+  expect(projectsData).toEqual(expect.arrayContaining([
+    expect.objectContaining({
+      id: 'fintech',
+      repoUrl: 'https://github.com/wsoubar/fintech',
+      description: expect.stringContaining('fictícios'),
+    }),
+  ]))
+})
