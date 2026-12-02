@@ -8,7 +8,7 @@ const coverColors: Record<string, string> = {
   'block-rush': 'from-[#3b3024] to-[#765439]',
   'neon-district': 'from-[#302636] to-[#634658]',
   'sereno-sudoku': 'from-[#29313c] to-[#526777]',
-  wtop: 'from-[#352b2b] to-[#674a42]',
+  rtop: 'from-[#352b2b] to-[#674a42]',
 }
 
 export function ProjectImage({ project, compact = false }: { project: Project; compact?: boolean }) {

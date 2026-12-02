@@ -8,7 +8,7 @@ import { ProjectsPage } from './ProjectsPage'
 import { ProjectDetailPage } from './ProjectDetailPage'
 import { HomePage } from './HomePage'
 
-const titles = ['BugFlow', 'A Seita', 'MathApp', 'Jubarte', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'wtop']
+const titles = ['BugFlow', 'A Seita', 'MathApp', 'Jubarte', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'rtop']
 
 beforeEach(() => useProjectsStore.setState({ projects, activeTag: null }))
 
@@ -32,7 +32,7 @@ describe('Projetos reais do portfólio', () => {
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
     }
     expect(screen.queryByRole('heading', { name: 'A Seita' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'wtop' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'rtop' })).not.toBeInTheDocument()
   })
 
   it('filtra os projetos reais por tecnologia', async () => {
@@ -43,7 +43,7 @@ describe('Projetos reais do portfólio', () => {
     await user.click(screen.getByRole('button', { name: 'Rust' }))
     expect(screen.getByRole('button', { name: 'Rust' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'false')
-    expect(screen.getByRole('heading', { name: 'wtop' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'rtop' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'MathApp' })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /Filtros/ }))
     expect(screen.getByRole('button', { name: /Filtros.*Rust/ })).toHaveAttribute('aria-expanded', 'false')
@@ -83,9 +83,9 @@ describe('Projetos reais do portfólio', () => {
       } else if (project.id === 'sereno-sudoku') {
         expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/sodoku')
-      } else {
+      } else if (project.id === 'rtop') {
         expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
-        expect(screen.queryByRole('link', { name: 'Ver Código' })).not.toBeInTheDocument()
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/rtop')
       }
       cleanup()
     }

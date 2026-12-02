@@ -4,7 +4,7 @@ A apresentação inicial usa “Wagner” e o posicionamento “Desenvolvedor Fu
 
 ## Projetos incluídos na galeria
 
-A galeria apresenta oito projetos do histórico: Nexo/Hefesto, A Seita, MathApp, Jubarte, Block Rush, Neon District, Sereno Sudoku e wtop. Nexo/Hefesto, Jubarte e MathApp aparecem em destaque na página inicial, preservando o foco em aplicações web com Java e React.
+A galeria apresenta oito projetos do histórico: Nexo/Hefesto, A Seita, MathApp, Jubarte, Block Rush, Neon District, Sereno Sudoku e rtop. Nexo/Hefesto, Jubarte e MathApp aparecem em destaque na página inicial, preservando o foco em aplicações web com Java e React.
 
 As descrições usam registros anteriores de desenvolvimento, que podem estar desatualizados; esta alteração não revalidou as aplicações de origem. Não atribuem autoria exclusiva, métricas comerciais ou uso em produção. MathApp descreve seus módulos legais como em desenvolvimento.
 

@@ -100,8 +100,9 @@
     "featured": false
   },
   {
-    "id": "wtop",
-    "title": "wtop",
+    "id": "rtop",
+    "title": "rtop",
+    "repoUrl": "https://github.com/wsoubar/rtop",
     "description": "Monitor de recursos do Linux com interface no terminal.",
     "longDescription": "Ferramenta em Rust para acompanhar recursos do sistema pelo terminal. A interface apresenta CPU, memória, armazenamento, rede e processos, utilizando informações do Linux em /proc. Painéis e atalhos permitem ajustar a visualização.",
     "tags": [

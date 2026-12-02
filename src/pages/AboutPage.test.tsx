@@ -12,6 +12,7 @@ describe('AboutPage', () => {
       </BrowserRouter>
     )
     expect(screen.getByRole('heading', { name: 'Wagner de Souza Barbosa' })).toBeInTheDocument()
+    expect(screen.getByText('Arquiteto de Sistemas | Java e Spring Boot | Cloud Computing | IA Generativa')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Wagner de Souza Barbosa' })).toHaveAttribute('src', '/images/avatar-wagner.png')
   })
 
