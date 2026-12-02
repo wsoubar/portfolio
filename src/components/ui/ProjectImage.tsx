@@ -5,6 +5,7 @@ const coverColors: Record<string, string> = {
   'a-seita': 'from-[#302735] to-[#5b425c]',
   mathapp: 'from-[#203041] to-[#3d6277]',
   jubarte: 'from-[#1d3041] to-[#345569]',
+  greenmond: 'from-[#20352e] to-[#496452]',
   'block-rush': 'from-[#3b3024] to-[#765439]',
   'neon-district': 'from-[#302636] to-[#634658]',
   'sereno-sudoku': 'from-[#29313c] to-[#526777]',

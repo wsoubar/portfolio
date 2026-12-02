@@ -8,13 +8,15 @@ import { ProjectsPage } from './ProjectsPage'
 import { ProjectDetailPage } from './ProjectDetailPage'
 import { HomePage } from './HomePage'
 
-const titles = ['BugFlow', 'A Seita', 'MathApp', 'Jubarte', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'rtop']
+const titles = ['MathApp', 'Fintech', 'BugFlow', 'Jubarte', 'Greenmond', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'rtop']
 
 beforeEach(() => useProjectsStore.setState({ projects, activeTag: null }))
 
 describe('Projetos reais do portfólio', () => {
-  it('exibe os oito projetos com navegação para os detalhes', () => {
+  it('exibe os nove projetos com MathApp primeiro e Greenmond após Jubarte', () => {
     render(<MemoryRouter><ProjectsPage /></MemoryRouter>)
+    expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(titles)
+    expect(screen.queryByRole('heading', { name: 'A Seita' })).not.toBeInTheDocument()
     for (const title of titles) {
       const project = projects.find((item) => item.title === title)!
       expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
@@ -71,9 +73,9 @@ describe('Projetos reais do portfólio', () => {
       } else if (project.id === 'jubarte') {
         expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/jubarte')
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/jubarte')
-      } else if (project.id === 'a-seita') {
-        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/aseita')
-        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/aseita')
+      } else if (project.id === 'greenmond') {
+        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/greenmond-new/')
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/greenmond-new')
       } else if (project.id === 'block-rush') {
         expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/blockrush')

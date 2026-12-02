@@ -1,5 +1,19 @@
 [
   {
+    "id": "mathapp",
+    "title": "MathApp",
+    "liveUrl": "https://wsoubar.github.io/mathapp/",
+    "repoUrl": "https://github.com/wsoubar/mathapp",
+    "description": "Calculadoras com formulários, validações e apresentação de resultados.",
+    "longDescription": "Aplicação de calculadoras desenvolvida com Next.js, React e TypeScript. O projeto explora formulários reutilizáveis, validação de entradas e apresentação dos resultados e da memória de cálculo. Os módulos trabalhistas e tributários estão em desenvolvimento e exigem validação específica antes do uso como referência legal ou fiscal.",
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript"
+    ],
+    "featured": true
+  },
+  {
     "id": "fintech",
     "title": "Fintech",
     "repoUrl": "https://github.com/wsoubar/fintech",
@@ -25,34 +39,6 @@
     "featured": true
   },
   {
-    "id": "a-seita",
-    "title": "A Seita",
-    "liveUrl": "https://wsoubar.github.io/aseita",
-    "repoUrl": "https://github.com/wsoubar/aseita",
-    "description": "Aplicação para RPG com perfis, personagens e feed.",
-    "longDescription": "Projeto voltado à interação em torno de RPG, reunindo perfis, personagens e publicações em um feed. A interface utiliza React e TypeScript, com integração ao Supabase. O trabalho inclui apresentação de conteúdo, organização dos perfis e fluxos de interação.",
-    "tags": [
-      "React",
-      "TypeScript",
-      "Supabase"
-    ],
-    "featured": false
-  },
-  {
-    "id": "mathapp",
-    "title": "MathApp",
-    "liveUrl": "https://wsoubar.github.io/mathapp/",
-    "repoUrl": "https://github.com/wsoubar/mathapp",
-    "description": "Calculadoras com formulários, validações e apresentação de resultados.",
-    "longDescription": "Aplicação de calculadoras desenvolvida com Next.js, React e TypeScript. O projeto explora formulários reutilizáveis, validação de entradas e apresentação dos resultados e da memória de cálculo. Os módulos trabalhistas e tributários estão em desenvolvimento e exigem validação específica antes do uso como referência legal ou fiscal.",
-    "tags": [
-      "Next.js",
-      "React",
-      "TypeScript"
-    ],
-    "featured": true
-  },
-  {
     "id": "jubarte",
     "title": "Jubarte",
     "liveUrl": "https://wsoubar.github.io/jubarte",
@@ -64,6 +50,16 @@
       "Supabase"
     ],
     "featured": true
+  },
+  {
+    "id": "greenmond",
+    "title": "Greenmond",
+    "liveUrl": "https://wsoubar.github.io/greenmond-new/",
+    "repoUrl": "https://github.com/wsoubar/greenmond-new",
+    "description": "Webcrônica de RPG com cenário, personagens e histórias.",
+    "longDescription": "Aplicação web para uma crônica de RPG, com informações sobre a cidade, seus locais, personagens e histórias. Desenvolvida com React e TypeScript, moderniza uma aplicação anterior preservando seu conteúdo e identidade visual.",
+    "tags": ["React", "TypeScript", "Vite"],
+    "featured": false
   },
   {
     "id": "block-rush",
