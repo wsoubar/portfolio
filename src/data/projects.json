@@ -23,6 +23,25 @@
     "featured": false
   },
   {
+    "id": "cardapio-digital",
+    "title": "Cardápio Digital",
+    "liveUrl": "https://kilo.wsoubar.com.br/",
+    "repoUrl": "https://github.com/wsoubar/kilo",
+    "description": "Cardápio digital para pequenos restaurantes.",
+    "longDescription": "MesaJá é uma aplicação de cardápio digital para pequenos restaurantes, desenvolvida com React, TypeScript, Vite e Tailwind CSS. O projeto está em desenvolvimento e propõe pedidos pelo WhatsApp, pagamento via Pix e recursos de fidelidade, com armazenamento local no navegador.",
+    "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    "featured": false
+  },
+  {
+    "id": "orc",
+    "title": "ORC",
+    "repoUrl": "https://github.com/wsoubar/my-rest-client",
+    "description": "Cliente HTTP local para criar e organizar requisições.",
+    "longDescription": "ORC (Our Rest Client) é um cliente HTTP local para enviar requisições e consultar respostas. Permite organizar requisições em coleções, configurar ambientes e variáveis e importar comandos curl ou coleções do Insomnia. Desenvolvido com Java, Spring Boot, React e TypeScript, armazena os dados localmente em SQLite.",
+    "tags": ["Java", "Spring Boot", "React", "TypeScript", "SQLite"],
+    "featured": false
+  },
+  {
     "id": "nexo-hefesto",
     "title": "BugFlow",
     "repoUrl": "https://github.com/wsoubar/bugflow",

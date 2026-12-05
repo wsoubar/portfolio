@@ -8,12 +8,12 @@ import { ProjectsPage } from './ProjectsPage'
 import { ProjectDetailPage } from './ProjectDetailPage'
 import { HomePage } from './HomePage'
 
-const titles = ['MathApp', 'Fintech', 'BugFlow', 'Jubarte', 'Greenmond', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'rtop']
+const titles = ['MathApp', 'Fintech', 'Cardápio Digital', 'ORC', 'BugFlow', 'Jubarte', 'Greenmond', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'rtop']
 
 beforeEach(() => useProjectsStore.setState({ projects, activeTag: null }))
 
 describe('Projetos reais do portfólio', () => {
-  it('exibe os nove projetos com MathApp primeiro e Greenmond após Jubarte', () => {
+  it('exibe os projetos com MathApp primeiro e Greenmond após Jubarte', () => {
     render(<MemoryRouter><ProjectsPage /></MemoryRouter>)
     expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(titles)
     expect(screen.queryByRole('heading', { name: 'A Seita' })).not.toBeInTheDocument()
@@ -67,6 +67,12 @@ describe('Projetos reais do portfólio', () => {
       if (project.id === 'mathapp') {
         expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/mathapp/')
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/mathapp')
+      } else if (project.id === 'cardapio-digital') {
+        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://kilo.wsoubar.com.br/')
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/kilo')
+      } else if (project.id === 'orc') {
+        expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/my-rest-client')
       } else if (project.id === 'nexo-hefesto') {
         expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/bugflow')
