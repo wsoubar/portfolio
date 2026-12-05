@@ -25,7 +25,6 @@
   {
     "id": "nexo-hefesto",
     "title": "BugFlow",
-    "liveUrl": "https://bugflow.wsoubar.com.br/",
     "repoUrl": "https://github.com/wsoubar/bugflow",
     "description": "Gestão de projetos e bugs com backend Java e diferentes interfaces web.",
     "longDescription": "Uma aplicação voltada à organização de projetos e ao acompanhamento de bugs. O projeto explora regras de negócio em Java e Spring Boot, persistência em PostgreSQL e interfaces com React e Thymeleaf.",
@@ -54,8 +53,8 @@
   {
     "id": "greenmond",
     "title": "Greenmond",
-    "liveUrl": "https://wsoubar.github.io/greenmond-new/",
-    "repoUrl": "https://github.com/wsoubar/greenmond-new",
+    "liveUrl": "https://greenmond.wsoubar.com.br/",
+    "repoUrl": "https://github.com/wsoubar/greenmond",
     "description": "Webcrônica de RPG com cenário, personagens e histórias.",
     "longDescription": "Aplicação web para uma crônica de RPG, com informações sobre a cidade, seus locais, personagens e histórias. Desenvolvida com React e TypeScript, moderniza uma aplicação anterior preservando seu conteúdo e identidade visual.",
     "tags": ["React", "TypeScript", "Vite"],

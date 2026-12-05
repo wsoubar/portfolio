@@ -68,14 +68,14 @@ describe('Projetos reais do portfólio', () => {
         expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/mathapp/')
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/mathapp')
       } else if (project.id === 'nexo-hefesto') {
-        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://bugflow.wsoubar.com.br/')
+        expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/bugflow')
       } else if (project.id === 'jubarte') {
         expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/jubarte')
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/jubarte')
       } else if (project.id === 'greenmond') {
-        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/greenmond-new/')
-        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/greenmond-new')
+        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://greenmond.wsoubar.com.br/')
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/greenmond')
       } else if (project.id === 'block-rush') {
         expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/blockrush')
