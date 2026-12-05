@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import type { ReactNode } from 'react'
 
 interface ButtonProps {
@@ -18,6 +19,10 @@ export function Button({ children, href, newTab = true, variant = 'primary', cla
   }
 
   const classes = `${baseClasses} ${variants[variant]} ${className}`
+
+  if (href?.startsWith('/') && !href.startsWith('//')) {
+    return <Link to={href} className={classes}>{children}</Link>
+  }
 
   if (href) {
     return (
