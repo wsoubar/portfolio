@@ -1,6 +1,6 @@
 {
   "name": "Wagner de Souza Barbosa",
-  "role": "Arquiteto de Sistemas | Java e Spring Boot | Cloud Computing | IA Generativa",
+  "role": "Arquiteto de Sistemas",
   "tagline": "Arquitetura, integração e modernização de aplicações, com atenção às regras de negócio e à qualidade das soluções.",
   "avatar": "/images/avatar-wagner.png",
   "coverImage": "/images/cover.svg",
@@ -44,7 +44,7 @@
   "experience": [
     {
       "company": "Capgemini",
-      "role": "Arquiteto de sistema",
+      "role": "Arquiteto Soluções de Sistemas II",
       "period": "novembro de 2021 – atual",
       "description": "Modernização de sistemas legados, liderança técnica em migrações para WebSphere 9 e adequação ao CNPJ alfanumérico, além de análise e documentação com apoio de IA."
     },

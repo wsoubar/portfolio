@@ -5,31 +5,39 @@ import { useAbout } from '../hooks/useAbout'
 
 export function AboutPage() {
   const about = useAbout()
+  const experienceCards = about.experience.map((exp) => (
+    <div key={exp.company + exp.period} className="border-l-2 border-accent/60 pl-5 sm:pl-6 dark:border-accent-light/70">
+      <h3 className="text-xl font-semibold wrap-break-word">{exp.role}</h3>
+      <p className="font-medium text-primary-600 wrap-break-word dark:text-primary-400">{exp.company}</p>
+      <p className="mb-2 text-sm text-gray-600 dark:text-gray-400">{exp.period}</p>
+      <p className="text-gray-600 dark:text-gray-400">{exp.description}</p>
+    </div>
+  ))
 
   return (
-    <div className="container mx-auto px-4 py-12 sm:py-16">
+    <div className="container mx-auto px-4 pt-6 pb-12 sm:pt-8 sm:pb-16">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
         {/* Cover image + Avatar */}
-        <div className="relative max-w-3xl mx-auto mb-12">
-          <div className="h-40 sm:h-48 md:h-64 rounded-2xl overflow-hidden shadow-lg shadow-primary-900/15">
+        <div className="relative max-w-3xl mx-auto mb-6">
+          <div className="h-24 sm:h-32 md:h-36 rounded-2xl overflow-hidden shadow-lg shadow-primary-900/15">
             <img
               src={about.coverImage}
               alt=""
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="absolute -bottom-12 left-1/2 -translate-x-1/2">
-            <Avatar src={about.avatar} alt={about.name} size="lg" />
+          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2">
+            <Avatar src={about.avatar} alt={about.name} size="md" className="sm:h-28 sm:w-28" />
           </div>
         </div>
 
-        <div className="pt-8 text-center">
+        <div className="text-center">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">{about.name}</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 mb-12">
+          <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
             {about.role}
           </p>
         </div>
@@ -38,11 +46,25 @@ export function AboutPage() {
         <section className="max-w-3xl mx-auto mb-16">
           <h2 className="text-2xl font-bold tracking-tight mb-6">Minha História</h2>
           <div className="space-y-4 text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
-            {about.bio.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+            <p>Sou arquiteto de sistemas com mais de 25 anos de experiência em desenvolvimento de software, integração de sistemas e liderança técnica. Na Capgemini, liderei tecnicamente a migração de dezenas de aplicações para o IBM WebSphere 9 e atuei na adequação de sistemas ao CNPJ alfanumérico.</p>
+            <p>Uso IA generativa no trabalho para apoiar a análise de código e a documentação, com revisão técnica dos resultados. Em projetos pessoais, desenvolvo aplicações que usam modelos de linguagem para responder a perguntas com base em documentos.</p>
           </div>
         </section>
+
+        {experienceCards.length > 0 && (
+          <section className="max-w-3xl mx-auto mb-16">
+            <h2 className="text-2xl font-bold tracking-tight mb-6">Experiência</h2>
+            <div className="space-y-8">{experienceCards.slice(0, 3)}</div>
+            {experienceCards.length > 3 && (
+              <details className="mt-6">
+                <summary className="w-fit cursor-pointer rounded-lg border border-gray-200 bg-white px-4 py-3 font-semibold text-primary-700 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 dark:border-gray-700 dark:bg-gray-800 dark:text-primary-300">
+                  Ver trajetória completa
+                </summary>
+                <div className="mt-6 space-y-8">{experienceCards.slice(3)}</div>
+              </details>
+            )}
+          </section>
+        )}
 
         {/* Skills */}
         <section className="max-w-3xl mx-auto mb-16">
@@ -50,7 +72,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {about.skills.map((category) => (
               <div key={category.category}>
-                <h3 className="text-lg font-semibold text-primary-600 dark:text-primary-400 mb-3">
+                <h3 className="text-lg font-semibold text-primary-600 dark:text-primary-400 mb-3 wrap-break-word">
                   {category.category}
                 </h3>
                 <ul className="space-y-2">
@@ -60,7 +82,7 @@ export function AboutPage() {
                       className="text-gray-700 dark:text-gray-200 flex min-h-12 items-center gap-3 rounded-xl border border-gray-200 bg-white px-3 py-2 shadow-sm dark:border-gray-700 dark:bg-gray-800"
                     >
                       <SkillIcon skill={skill} />
-                      {skill}
+                      <span className="min-w-0 wrap-break-word">{skill}</span>
                     </li>
                   ))}
                 </ul>
@@ -75,36 +97,12 @@ export function AboutPage() {
             <div className="space-y-4">
               {about.education.map((edu, index) => (
                 <div key={index} className="border-l-2 border-accent/60 pl-5 sm:pl-6 dark:border-accent-light/70">
-                  <h3 className="text-xl font-semibold">{edu.degree}</h3>
+                  <h3 className="text-xl font-semibold wrap-break-word">{edu.degree}</h3>
                   <p className="text-primary-600 dark:text-primary-400 font-medium">
                     {edu.institution}
                   </p>
                   <p className="text-sm text-gray-600 dark:text-gray-400">{edu.period}</p>
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {about.experience.length > 0 && (
-          <section className="max-w-3xl mx-auto mb-16">
-            <h2 className="text-2xl font-bold tracking-tight mb-6">Experiência</h2>
-            <div className="space-y-8">
-              {about.experience.map((exp, index) => (
-                <motion.div
-                  key={index}
-                  className="border-l-2 border-accent/60 pl-5 sm:pl-6 dark:border-accent-light/70"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <h3 className="text-xl font-semibold">{exp.role}</h3>
-                  <p className="text-primary-600 dark:text-primary-400 font-medium">
-                    {exp.company}
-                  </p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{exp.period}</p>
-                  <p className="text-gray-600 dark:text-gray-400">{exp.description}</p>
-                </motion.div>
               ))}
             </div>
           </section>

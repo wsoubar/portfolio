@@ -12,7 +12,7 @@ describe('AboutPage', () => {
       </BrowserRouter>
     )
     expect(screen.getByRole('heading', { name: 'Wagner de Souza Barbosa' })).toBeInTheDocument()
-    expect(screen.getByText('Arquiteto de Sistemas | Java e Spring Boot | Cloud Computing | IA Generativa')).toBeInTheDocument()
+    expect(screen.getByText('Arquiteto de Sistemas', { exact: true })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Wagner de Souza Barbosa' })).toHaveAttribute('src', '/images/avatar-wagner.png')
   })
 
@@ -22,7 +22,11 @@ describe('AboutPage', () => {
         <AboutPage />
       </BrowserRouter>
     )
-    expect(screen.getByText(/Minha História/)).toBeInTheDocument()
+    const history = screen.getByRole('heading', { name: 'Minha História' }).closest('section')
+    const paragraphs = history?.querySelectorAll('p')
+    expect(paragraphs).toHaveLength(2)
+    expect(paragraphs?.[0]).toHaveTextContent('migração de dezenas de aplicações para o IBM WebSphere 9')
+    expect(paragraphs?.[1]).toHaveTextContent('responder a perguntas com base em documentos.')
   })
 
   it('renders skills section', () => {
@@ -39,26 +43,39 @@ describe('AboutPage', () => {
     }
   })
 
-  it('exibe a experiência profissional informada', () => {
+  it('exibe as três experiências recentes e mantém as demais recolhidas', () => {
     render(
       <BrowserRouter>
         <AboutPage />
       </BrowserRouter>
     )
-    expect(screen.getByRole('heading', { name: 'Experiência' })).toBeInTheDocument()
-    expect(screen.getByText('Capgemini')).toBeInTheDocument()
+    const control = screen.getByText('Ver trajetória completa')
+    const details = control.closest('details')
+    expect(control.tagName).toBe('SUMMARY')
+    expect(details).toBeInTheDocument()
+    expect(details).not.toHaveAttribute('open')
+    const recent = details?.previousElementSibling
+    expect(Array.from(recent?.children ?? []).map((card) => card.querySelector('p')?.textContent)).toEqual([
+      'Capgemini', 'Proxxi Tecnologia', 'TIVIT',
+    ])
+    expect(recent).toHaveTextContent('Arquiteto Soluções de Sistemas II')
+    expect(details?.querySelectorAll('h3')).toHaveLength(about.experience.length - 3)
+    expect(details).toHaveTextContent('projeto da IBM nos Estados Unidos')
+    expect(details).toHaveTextContent('Maputo, Moçambique')
   })
 
-  it('exibe a formação informada', () => {
+  it('preserva a ordem das seções e apresenta a pós-graduação primeiro', () => {
     render(
       <BrowserRouter>
         <AboutPage />
       </BrowserRouter>
     )
-    expect(screen.getByRole('heading', { name: 'Formação' })).toBeInTheDocument()
-    expect(screen.getByText('Pós-graduação em Arquitetura e Projetos de Cloud Computing')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Formação' }).compareDocumentPosition(
-      screen.getByRole('heading', { name: 'Experiência' }),
-    ) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
+      'Minha História', 'Experiência', 'Habilidades', 'Formação',
+    ])
+    const education = screen.getByRole('heading', { name: 'Formação' }).closest('section')
+    expect(Array.from(education?.querySelectorAll('h3') ?? []).map((heading) => heading.textContent)).toEqual([
+      'Pós-graduação em Arquitetura e Projetos de Cloud Computing', 'Graduação em Análise e Desenvolvimento de Sistemas',
+    ])
   })
 })
