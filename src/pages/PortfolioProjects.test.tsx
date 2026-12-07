@@ -8,12 +8,12 @@ import { ProjectsPage } from './ProjectsPage'
 import { ProjectDetailPage } from './ProjectDetailPage'
 import { HomePage } from './HomePage'
 
-const titles = ['MathApp', 'Fintech', 'Cardápio Digital', 'ORC', 'BugFlow', 'Jubarte', 'Greenmond', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'rtop']
+const titles = ['Ragnar', 'MathApp', 'Fintech', 'Cardápio Digital', 'ORC', 'BugFlow', 'Jubarte', 'Greenmond', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'rtop']
 
 beforeEach(() => useProjectsStore.setState({ projects, activeTag: null }))
 
 describe('Projetos reais do portfólio', () => {
-  it('exibe os projetos com MathApp primeiro e Greenmond após Jubarte', () => {
+  it('exibe os projetos com Ragnar primeiro e Greenmond após Jubarte', () => {
     render(<MemoryRouter><ProjectsPage /></MemoryRouter>)
     expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(titles)
     expect(screen.queryByRole('heading', { name: 'A Seita' })).not.toBeInTheDocument()
@@ -25,14 +25,15 @@ describe('Projetos reais do portfólio', () => {
     }
   })
 
-  it('mantém os três destaques de aplicações web na página inicial', () => {
+  it('exibe Ragnar, MathApp e BugFlow nos destaques da página inicial', () => {
     render(<MemoryRouter><HomePage /></MemoryRouter>)
     const projectsLink = screen.getByRole('link', { name: 'Ver Projetos' })
     expect(projectsLink).toHaveAttribute('href', '/projetos')
     expect(projectsLink).not.toHaveAttribute('target', '_blank')
-    for (const title of ['BugFlow', 'Jubarte', 'MathApp']) {
-      expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
-    }
+    const featured = screen.getByRole('heading', { name: 'Projetos em Destaque' }).closest('section')
+    expect(Array.from(featured?.querySelectorAll('h3') ?? []).map((heading) => heading.textContent)).toEqual([
+      'Ragnar', 'MathApp', 'BugFlow',
+    ])
     expect(screen.queryByRole('heading', { name: 'A Seita' })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'rtop' })).not.toBeInTheDocument()
   })
@@ -52,6 +53,8 @@ describe('Projetos reais do portfólio', () => {
     await user.click(screen.getByRole('button', { name: /Filtros/ }))
     await user.click(screen.getByRole('button', { name: 'Todos' }))
     expect(screen.getByRole('heading', { name: 'MathApp' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'RAG' }))
+    expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Ragnar'])
   })
 
   it('abre os detalhes e exibe os links externos informados', () => {
@@ -64,7 +67,10 @@ describe('Projetos reais do portfólio', () => {
       const backLinks = screen.getAllByRole('link', { name: 'Voltar para projetos' })
       expect(backLinks).toHaveLength(2)
       expect(backLinks[1]).toHaveAttribute('href', '/projetos')
-      if (project.id === 'mathapp') {
+      if (project.id === 'ragnar') {
+        expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
+        expect(screen.queryByRole('link', { name: 'Ver Código' })).not.toBeInTheDocument()
+      } else if (project.id === 'mathapp') {
         expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/mathapp/')
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/mathapp')
       } else if (project.id === 'cardapio-digital') {

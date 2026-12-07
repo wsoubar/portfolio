@@ -13,6 +13,7 @@ describe('AboutPage', () => {
     )
     expect(screen.getByRole('heading', { name: 'Wagner de Souza Barbosa' })).toBeInTheDocument()
     expect(screen.getByText('Arquiteto de Sistemas', { exact: true })).toBeInTheDocument()
+    expect(screen.getByText('Foco em engenharia de aplicações com IA generativa')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Wagner de Souza Barbosa' })).toHaveAttribute('src', '/images/avatar-wagner.png')
   })
 
@@ -35,7 +36,13 @@ describe('AboutPage', () => {
         <AboutPage />
       </BrowserRouter>
     )
-    expect(screen.getByText(/Habilidades/)).toBeInTheDocument()
+    const skills = screen.getByRole('heading', { name: 'Habilidades' }).closest('section')
+    expect(Array.from(skills?.querySelectorAll('h3') ?? []).map((heading) => heading.textContent?.trim())).toEqual([
+      'Engenharia de IA generativa', 'Arquitetura e integração', 'Desenvolvimento', 'Práticas e ferramentas',
+    ])
+    const aiBlock = screen.getByRole('heading', { name: 'Engenharia de IA generativa' }).parentElement
+    expect(Array.from(aiBlock?.querySelectorAll('li') ?? []).map((item) => item.textContent)).toEqual(about.aiSkills)
+    expect(screen.getByRole('link', { name: 'Conheça o projeto Ragnar' })).toHaveAttribute('href', '/projetos/ragnar')
     expect(screen.getByText('Java').closest('li')?.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     expect(screen.getByText('Liderança técnica')).toBeInTheDocument()
     for (const skill of about.skills.flatMap((category) => category.items)) {

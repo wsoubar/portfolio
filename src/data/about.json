@@ -1,13 +1,20 @@
 {
   "name": "Wagner de Souza Barbosa",
   "role": "Arquiteto de Sistemas",
-  "tagline": "Arquitetura, integração e modernização de aplicações, com atenção às regras de negócio e à qualidade das soluções.",
+  "tagline": "Foco em engenharia de aplicações com IA generativa",
   "avatar": "/images/avatar-wagner.png",
   "coverImage": "/images/cover.svg",
   "bio": [
     "Sou arquiteto de sistemas com mais de 25 anos de experiência em TI, com atuação em Java, integração de sistemas e liderança técnica. Participei da entrega de aplicações corporativas em produção, orientando equipes e revisando implementações.",
     "Atuo na modernização de sistemas legados, com levantamento de aplicações e dependências e apoio à definição da arquitetura futura. Minha experiência inclui Spring, SOA, mensageria com IBM MQ e bancos de dados relacionais, além de projetos com equipes dos Estados Unidos e da Índia.",
     "Utilizo IA generativa como apoio à análise de código, implementação e documentação, com revisão técnica dos resultados. Também desenvolvo projetos pessoais e sou pós-graduado em Arquitetura e Projetos de Cloud Computing."
+  ],
+  "aiSkills": [
+    "Integração de modelos de linguagem (LLMs)",
+    "RAG para consulta a documentos",
+    "Indexação de documentos e embeddings",
+    "Busca semântica e híbrida",
+    "Avaliação de respostas e revisão humana"
   ],
   "skills": [
     {
@@ -36,8 +43,7 @@
         "Liderança técnica",
         "Modelagem UML",
         "Git",
-        "Docker",
-        "IA generativa"
+        "Docker"
       ]
     }
   ],

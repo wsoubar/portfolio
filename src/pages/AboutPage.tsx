@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { Avatar } from '../components/ui/Avatar'
 import { SkillIcon } from '../components/ui/SkillIcon'
 import { useAbout } from '../hooks/useAbout'
@@ -35,11 +36,12 @@ export function AboutPage() {
           </div>
         </div>
 
-        <div className="text-center">
+        <div className="mb-8 text-center">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">{about.name}</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
+          <p className="text-xl text-gray-600 dark:text-gray-400">
             {about.role}
           </p>
+          <p className="mt-2 font-medium text-primary-700 dark:text-primary-300">{about.tagline}</p>
         </div>
 
         {/* Bio */}
@@ -47,7 +49,7 @@ export function AboutPage() {
           <h2 className="text-2xl font-bold tracking-tight mb-6">Minha História</h2>
           <div className="space-y-4 text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
             <p>Sou arquiteto de sistemas com mais de 25 anos de experiência em desenvolvimento de software, integração de sistemas e liderança técnica. Na Capgemini, liderei tecnicamente a migração de dezenas de aplicações para o IBM WebSphere 9 e atuei na adequação de sistemas ao CNPJ alfanumérico.</p>
-            <p>Uso IA generativa no trabalho para apoiar a análise de código e a documentação, com revisão técnica dos resultados. Em projetos pessoais, desenvolvo aplicações que usam modelos de linguagem para responder a perguntas com base em documentos.</p>
+            <p>Uso IA generativa no trabalho para apoiar a análise de código e a documentação, com revisão técnica dos resultados. Em projetos pessoais, desenvolvo aplicações que integram modelos de linguagem (LLMs) para responder a perguntas com base em documentos.</p>
           </div>
         </section>
 
@@ -69,6 +71,25 @@ export function AboutPage() {
         {/* Skills */}
         <section className="max-w-3xl mx-auto mb-16">
           <h2 className="text-2xl font-bold tracking-tight mb-6">Habilidades</h2>
+          <div className="mb-8 rounded-2xl border border-primary-200 bg-primary-50 p-5 sm:p-6 dark:border-primary-800 dark:bg-primary-900/25">
+            <h3 className="mb-4 text-xl font-semibold text-primary-800 dark:text-primary-200">
+              Engenharia de IA generativa
+            </h3>
+            <ul className="grid gap-x-6 gap-y-3 text-gray-700 sm:grid-cols-2 dark:text-gray-200">
+              {about.aiSkills.map((skill) => (
+                <li key={skill} className="flex items-center gap-3">
+                  <SkillIcon skill={skill} />
+                  <span>{skill}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/projetos/ragnar"
+              className="mt-5 inline-block rounded-sm font-semibold text-primary-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 dark:text-primary-300"
+            >
+              Conheça o projeto Ragnar
+            </Link>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {about.skills.map((category) => (
               <div key={category.category}>

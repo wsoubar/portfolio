@@ -15,6 +15,7 @@ export interface About {
   name: string
   role: string
   tagline: string
+  aiSkills: string[]
   avatar: string
   coverImage: string
   bio: string[]
