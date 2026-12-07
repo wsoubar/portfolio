@@ -2,6 +2,7 @@
   {
     "id": "ragnar",
     "title": "Ragnar",
+    "repoUrl": "https://github.com/wsoubar/ragnar",
     "description": "Aplicação de perguntas e respostas sobre documentos com RAG e avaliação de respostas.",
     "longDescription": "Projeto pessoal de engenharia de IA generativa. O Ragnar divide documentos em trechos, gera embeddings com Ollama e indexa os trechos no Chroma. Ao receber uma pergunta, recupera trechos por busca semântica ou híbrida e os fornece ao modelo de linguagem para gerar uma resposta. A aplicação mostra os trechos recuperados e sua localização no documento. Também permite comparar execuções de avaliação com diferentes estratégias de recuperação e revisar as respostas com base nas fontes.",
     "tags": ["IA generativa", "RAG", "Python", "FastAPI", "Ollama", "Chroma"],

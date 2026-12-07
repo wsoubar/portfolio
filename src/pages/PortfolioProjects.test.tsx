@@ -69,7 +69,7 @@ describe('Projetos reais do portfólio', () => {
       expect(backLinks[1]).toHaveAttribute('href', '/projetos')
       if (project.id === 'ragnar') {
         expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
-        expect(screen.queryByRole('link', { name: 'Ver Código' })).not.toBeInTheDocument()
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/ragnar')
       } else if (project.id === 'mathapp') {
         expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/mathapp/')
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/mathapp')
