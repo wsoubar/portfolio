@@ -19,15 +19,21 @@ export function Hero() {
         >
           <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-primary-100/70 blur-3xl dark:bg-primary-800/30" />
           <div className="relative order-2 min-w-0 md:order-1">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-accent dark:text-accent-light">Portfólio profissional</p>
             <h1 className="mb-4 py-1 text-3xl font-bold leading-[1.25] tracking-tight text-primary-700 sm:text-5xl md:text-5xl lg:text-6xl dark:text-primary-300">
               {about.name}
             </h1>
-            <p className="mb-4 text-xl font-medium leading-snug text-gray-800 sm:text-2xl dark:text-gray-100">
-              {about.role}
+            <p className="mb-1 text-xl font-semibold leading-snug text-gray-800 sm:text-2xl dark:text-gray-100">
+              Arquiteto de Sistemas
+            </p>
+            <p className="mb-2 text-base leading-snug text-gray-600 dark:text-gray-300">
+              Pós-graduação em Arquitetura e Projetos de Cloud Computing
+            </p>
+            <p className="mb-4 text-base font-medium text-gray-700 dark:text-gray-200">
+              <span className="whitespace-nowrap">Java e Spring Boot&nbsp;·</span>{' '}
+              <span className="whitespace-nowrap">IA Generativa</span>
             </p>
             <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg md:mx-0 dark:text-gray-300">
-              {about.tagline}
+              Mais de 25 anos em desenvolvimento de software, com atuação em arquitetura e integração de sistemas. Hoje desenvolvo projetos com IA generativa.
             </p>
             <div className="flex flex-wrap justify-center gap-3 md:justify-start">
               <Button href="/projetos" variant="primary" newTab={false} className="justify-center shadow-lg shadow-primary-600/25">
