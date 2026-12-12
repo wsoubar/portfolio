@@ -9,11 +9,13 @@ const project: Project = {
 
 describe('ProjectImage', () => {
   it('usa a altura compacta nos detalhes com e sem imagem', () => {
-    const { rerender } = render(<ProjectImage project={project} compact />)
-    expect(screen.getByText('Projeto exemplo')).toBeInTheDocument()
-    expect(screen.getByText('Projeto exemplo').parentElement).toHaveClass('h-24', 'sm:h-32')
+    const { container, rerender } = render(<ProjectImage project={project} catalog />)
+    expect(container.querySelector('.project-cover[data-project="exemplo"]')).toHaveClass('h-24', 'sm:h-28')
+    rerender(<ProjectImage project={project} compact />)
+    expect(container.querySelector('.project-cover[data-project="exemplo"]')).toHaveClass('h-24', 'sm:h-32')
     rerender(<ProjectImage project={{ ...project, image: '/exemplo.png' }} compact />)
     expect(screen.getByRole('img', { name: 'Projeto exemplo' })).toHaveClass('h-24', 'sm:h-32')
+    expect(screen.getByRole('img', { name: 'Projeto exemplo' })).toHaveAttribute('src', '/exemplo.png')
   })
 })
 

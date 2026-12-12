@@ -45,17 +45,18 @@ export function ProjectDetailPage() {
           Voltar para projetos
         </Link>
 
-        {/* Imagem */}
-        <div className="rounded-2xl overflow-hidden mb-5 shadow-lg shadow-gray-900/10 dark:shadow-black/25">
-          <ProjectImage project={project} compact />
-        </div>
-
-        {/* Header */}
-        <div className="mb-5">
+        <header className="mb-5">
+          <div className="relative mb-4 overflow-hidden rounded-2xl">
+            <ProjectImage project={project} compact />
+            <div className="absolute inset-0 flex items-center bg-linear-to-r from-black/90 via-black/75 via-80% to-transparent px-4 sm:via-65% sm:px-6">
+              <h1 className="max-w-4/5 text-2xl font-bold tracking-tight text-white wrap-anywhere sm:max-w-2/3 sm:text-4xl">
+                {project.title}
+              </h1>
+            </div>
+          </div>
           {project.year && <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">{project.year}</p>}
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">{project.title}</h1>
           <p className="text-xl text-gray-600 dark:text-gray-400">{project.description}</p>
-        </div>
+        </header>
 
         {/* Tags */}
         <div className="flex flex-wrap gap-2 mb-5">

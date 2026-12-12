@@ -17,9 +17,14 @@ describe('ProjectDetailPage', () => {
   }] }))
 
   it('supports projects without images, years or external links', () => {
-    renderDetail()
-    expect(screen.getByRole('heading', { name: 'Projeto de teste' })).toBeInTheDocument()
+    const { container } = renderDetail()
+    const title = screen.getByRole('heading', { level: 1, name: 'Projeto de teste' })
+    const cover = container.querySelector('.project-cover[data-project="exemplo"]')
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
+    expect(cover).toBeInTheDocument()
+    expect(title.parentElement?.previousElementSibling).toBe(cover)
+    expect(title.parentElement).toHaveClass('absolute', 'inset-0')
+    expect(title.parentElement).not.toContainElement(screen.getByText('Resumo'))
     const backLinks = screen.getAllByRole('link', { name: /Voltar/ })
     expect(backLinks).toHaveLength(2)
     backLinks.forEach((link) => expect(link).toHaveAttribute('href', '/projetos'))
