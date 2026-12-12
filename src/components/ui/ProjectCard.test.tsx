@@ -33,7 +33,7 @@ describe('ProjectCard', () => {
         <ProjectCard project={mockProject} />
       </BrowserRouter>
     )
-    expect(screen.getByText('A test project description')).toBeInTheDocument()
+    expect(screen.getByText('A test project description')).toHaveClass('line-clamp-4')
   })
 
   it('renders project year', () => {
@@ -117,6 +117,6 @@ it('sobrepõe o nome ao centro da capa compacta no catálogo', () => {
   expect(screen.getByText('2024')).toBeInTheDocument()
   expect(cover).toHaveClass('h-24', 'sm:h-28')
   expect(cover).toHaveAttribute('aria-hidden', 'true')
-  expect(screen.getByText(mockProject.description)).toBeInTheDocument()
+  expect(screen.getByText(mockProject.description)).toHaveClass('line-clamp-4')
   expect(screen.getByRole('link')).toHaveAttribute('href', '/projetos/ragnar')
 })

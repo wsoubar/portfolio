@@ -42,7 +42,7 @@ export function ProjectCard({ project, catalog = false }: ProjectCardProps) {
               </div>
             </div>
             <div className="flex items-baseline gap-2">
-              <p className="min-w-0 flex-1 line-clamp-2 text-sm leading-5 text-gray-600 dark:text-gray-300">{project.description}</p>
+              <p className="min-w-0 flex-1 line-clamp-4 text-sm leading-5 text-gray-600 dark:text-gray-300">{project.description}</p>
               {project.year && <span className="shrink-0 text-xs tabular-nums text-gray-500 dark:text-gray-400">{project.year}</span>}
             </div>
             <div className="mt-auto flex flex-wrap gap-1.5">{tags}</div>
@@ -62,7 +62,7 @@ export function ProjectCard({ project, catalog = false }: ProjectCardProps) {
                 {project.title}
               </h3>
 
-              <p className="text-gray-600 dark:text-gray-300 mb-5 leading-relaxed line-clamp-2">
+              <p className="text-gray-600 dark:text-gray-300 mb-5 leading-relaxed line-clamp-4">
                 {project.description}
               </p>
 
