@@ -8,12 +8,12 @@ import { ProjectsPage } from './ProjectsPage'
 import { ProjectDetailPage } from './ProjectDetailPage'
 import { HomePage } from './HomePage'
 
-const titles = ['Ragnar', 'MathApp', 'Fintech', 'Cardápio Digital', 'ORC', 'BugFlow', 'Jubarte', 'Greenmond', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'rtop']
+const titles = ['Ragnar', 'Fintech', 'MathApp', 'Jubarte', 'Crypt:It', 'BugFlow', 'ORC', 'Greenmond', 'Cardápio Digital', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'rtop']
 
 beforeEach(() => useProjectsStore.setState({ projects, activeTag: null }))
 
 describe('Projetos reais do portfólio', () => {
-  it('exibe os projetos com Ragnar primeiro e Greenmond após Jubarte', () => {
+  it('exibe os projetos na ordem definida para o portfólio', () => {
     render(<MemoryRouter><ProjectsPage /></MemoryRouter>)
     expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(titles)
     expect(screen.queryByRole('heading', { name: 'A Seita' })).not.toBeInTheDocument()
@@ -73,6 +73,9 @@ describe('Projetos reais do portfólio', () => {
       } else if (project.id === 'mathapp') {
         expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://wsoubar.github.io/mathapp/')
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/mathapp')
+      } else if (project.id === 'crypt-it') {
+        expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://crypt-it.wsoubar.com.br/')
+        expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/crypt-it/')
       } else if (project.id === 'cardapio-digital') {
         expect(screen.getByRole('link', { name: 'Ver Demo' })).toHaveAttribute('href', 'https://kilo.wsoubar.com.br/')
         expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', 'https://github.com/wsoubar/kilo')

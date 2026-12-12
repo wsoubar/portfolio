@@ -9,6 +9,15 @@
     "featured": true
   },
   {
+    "id": "fintech",
+    "title": "Fintech",
+    "repoUrl": "https://github.com/wsoubar/fintech",
+    "description": "Banco digital didático com valores fictícios e Pix interno.",
+    "longDescription": "Projeto pessoal de estudo que simula um banco digital com cadastro, contas, extrato e transferências por Pix interno. A interface Angular se integra a uma API Java com Spring Boot; o projeto também explora segurança, antifraude, eventos e persistência em PostgreSQL. Todas as movimentações utilizam valores fictícios.",
+    "tags": ["Java", "Spring Boot", "Angular", "PostgreSQL", "Kafka", "Redis"],
+    "featured": false
+  },
+  {
     "id": "mathapp",
     "title": "MathApp",
     "liveUrl": "https://wsoubar.github.io/mathapp/",
@@ -23,31 +32,26 @@
     "featured": true
   },
   {
-    "id": "fintech",
-    "title": "Fintech",
-    "repoUrl": "https://github.com/wsoubar/fintech",
-    "description": "Banco digital didático com valores fictícios e Pix interno.",
-    "longDescription": "Projeto pessoal de estudo que simula um banco digital com cadastro, contas, extrato e transferências por Pix interno. A interface Angular se integra a uma API Java com Spring Boot; o projeto também explora segurança, antifraude, eventos e persistência em PostgreSQL. Todas as movimentações utilizam valores fictícios.",
-    "tags": ["Java", "Spring Boot", "Angular", "PostgreSQL", "Kafka", "Redis"],
+    "id": "jubarte",
+    "title": "Jubarte",
+    "liveUrl": "https://wsoubar.github.io/jubarte",
+    "repoUrl": "https://github.com/wsoubar/jubarte",
+    "description": "Organização financeira com contas e categorias.",
+    "longDescription": "Aplicação de organização financeira com interface React e integração ao Supabase. O projeto reúne organização de contas e categorias, incluindo busca e filtros para facilitar a consulta das categorias.",
+    "tags": [
+      "React",
+      "Supabase"
+    ],
     "featured": false
   },
   {
-    "id": "cardapio-digital",
-    "title": "Cardápio Digital",
-    "liveUrl": "https://kilo.wsoubar.com.br/",
-    "repoUrl": "https://github.com/wsoubar/kilo",
-    "description": "Cardápio digital para pequenos restaurantes.",
-    "longDescription": "MesaJá é uma aplicação de cardápio digital para pequenos restaurantes, desenvolvida com React, TypeScript, Vite e Tailwind CSS. O projeto está em desenvolvimento e propõe pedidos pelo WhatsApp, pagamento via Pix e recursos de fidelidade, com armazenamento local no navegador.",
-    "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
-    "featured": false
-  },
-  {
-    "id": "orc",
-    "title": "ORC",
-    "repoUrl": "https://github.com/wsoubar/my-rest-client",
-    "description": "Cliente HTTP local para criar e organizar requisições.",
-    "longDescription": "ORC (Our Rest Client) é um cliente HTTP local para enviar requisições e consultar respostas. Permite organizar requisições em coleções, configurar ambientes e variáveis e importar comandos curl ou coleções do Insomnia. Desenvolvido com Java, Spring Boot, React e TypeScript, armazena os dados localmente em SQLite.",
-    "tags": ["Java", "Spring Boot", "React", "TypeScript", "SQLite"],
+    "id": "crypt-it",
+    "title": "Crypt:It",
+    "liveUrl": "https://crypt-it.wsoubar.com.br/",
+    "repoUrl": "https://github.com/wsoubar/crypt-it/",
+    "description": "Criptografia local de textos no navegador e no terminal.",
+    "longDescription": "Ferramenta para criptografar e descriptografar textos com uma senha antes de armazená-los em serviços de notas ou arquivos. A interface web estática e a CLI em TypeScript compartilham um módulo que usa a Web Crypto API com AES-256-GCM. O processamento é local.",
+    "tags": ["JavaScript", "TypeScript", "Node.js", "Web Crypto API"],
     "featured": false
   },
   {
@@ -66,16 +70,12 @@
     "featured": true
   },
   {
-    "id": "jubarte",
-    "title": "Jubarte",
-    "liveUrl": "https://wsoubar.github.io/jubarte",
-    "repoUrl": "https://github.com/wsoubar/jubarte",
-    "description": "Organização financeira com contas e categorias.",
-    "longDescription": "Aplicação de organização financeira com interface React e integração ao Supabase. O projeto reúne organização de contas e categorias, incluindo busca e filtros para facilitar a consulta das categorias.",
-    "tags": [
-      "React",
-      "Supabase"
-    ],
+    "id": "orc",
+    "title": "ORC",
+    "repoUrl": "https://github.com/wsoubar/my-rest-client",
+    "description": "Cliente HTTP local para criar e organizar requisições.",
+    "longDescription": "ORC (Our Rest Client) é um cliente HTTP local para enviar requisições e consultar respostas. Permite organizar requisições em coleções, configurar ambientes e variáveis e importar comandos curl ou coleções do Insomnia. Desenvolvido com Java, Spring Boot, React e TypeScript, armazena os dados localmente em SQLite.",
+    "tags": ["Java", "Spring Boot", "React", "TypeScript", "SQLite"],
     "featured": false
   },
   {
@@ -86,6 +86,16 @@
     "description": "Webcrônica de RPG com cenário, personagens e histórias.",
     "longDescription": "Aplicação web para uma crônica de RPG, com informações sobre a cidade, seus locais, personagens e histórias. Desenvolvida com React e TypeScript, moderniza uma aplicação anterior preservando seu conteúdo e identidade visual.",
     "tags": ["React", "TypeScript", "Vite"],
+    "featured": false
+  },
+  {
+    "id": "cardapio-digital",
+    "title": "Cardápio Digital",
+    "liveUrl": "https://kilo.wsoubar.com.br/",
+    "repoUrl": "https://github.com/wsoubar/kilo",
+    "description": "Cardápio digital para pequenos restaurantes.",
+    "longDescription": "MesaJá é uma aplicação de cardápio digital para pequenos restaurantes, desenvolvida com React, TypeScript, Vite e Tailwind CSS. O projeto está em desenvolvimento e propõe pedidos pelo WhatsApp, pagamento via Pix e recursos de fidelidade, com armazenamento local no navegador.",
+    "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
     "featured": false
   },
   {
