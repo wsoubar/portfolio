@@ -53,7 +53,7 @@ export function ProjectsPage() {
       >
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4 text-center">Projetos</h1>
         <p className="text-xl text-gray-600 dark:text-gray-400 text-center mb-6">
-          Conheça alguns dos meus trabalhos
+          Projetos pessoais de estudo em arquitetura, desenvolvimento e IA aplicada.
         </p>
 
         {projects.length > 0 && (

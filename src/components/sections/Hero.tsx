@@ -26,7 +26,7 @@ export function Hero() {
               Arquiteto de Sistemas
             </p>
             <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg md:mx-0 dark:text-gray-300">
-              Atuo na modernização e integração de sistemas e desenvolvo aplicações com IA generativa.
+              Lidero a modernização de sistemas legados e uso IA generativa para apoiar a análise técnica e as decisões de arquitetura. Em projetos pessoais, estudo engenharia de IA aplicada.
             </p>
             <div className="flex flex-wrap justify-center gap-3 md:justify-start">
               <Button href="/projetos" variant="primary" newTab={false} className="justify-center shadow-lg shadow-primary-600/25">

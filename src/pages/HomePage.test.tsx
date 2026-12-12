@@ -12,7 +12,7 @@ describe('HomePage', () => {
     )
     const name = screen.getByRole('heading', { name: 'Wagner de Souza Barbosa' })
     const role = screen.getByText('Arquiteto de Sistemas', { exact: true })
-    const summary = screen.getByText('Atuo na modernização e integração de sistemas e desenvolvo aplicações com IA generativa.')
+    const summary = screen.getByText('Lidero a modernização de sistemas legados e uso IA generativa para apoiar a análise técnica e as decisões de arquitetura. Em projetos pessoais, estudo engenharia de IA aplicada.')
 
     expect(name.nextElementSibling).toBe(role)
     expect(role.nextElementSibling).toBe(summary)

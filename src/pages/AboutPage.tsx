@@ -47,8 +47,9 @@ export function AboutPage() {
         <section className="max-w-3xl mx-auto mb-12">
           <h2 className="text-2xl font-bold tracking-tight mb-6">Minha História</h2>
           <div className="space-y-4 text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
-            <p>Sou arquiteto de sistemas com mais de 25 anos de experiência em desenvolvimento de software, integração de sistemas e liderança técnica. Na Capgemini, liderei tecnicamente a migração de dezenas de aplicações para o IBM WebSphere 9 e atuei na adequação de sistemas ao CNPJ alfanumérico.</p>
-            <p>Uso IA generativa no trabalho para apoiar a análise de código e a documentação, com revisão técnica dos resultados. Em um projeto pessoal, desenvolvi o Ragnar para responder a perguntas com base em documentos.</p>
+            <p>Comecei a participar de decisões de arquitetura quando ainda trabalhava como desenvolvedor Java. Em um projeto que levava horas para compilar, ajudei a definir mudanças na arquitetura, entre elas a substituição de EJB 1.x por serviços.</p>
+            <p>Ao longo da minha trajetória, assumi responsabilidades de liderança técnica em desenvolvimento e modernização. Liderei tecnicamente a migração de aplicações para o IBM WebSphere 9 e atuei na adequação de sistemas ao CNPJ alfanumérico.</p>
+            <p>Hoje uso IA generativa no trabalho para apoiar a análise e a documentação, com revisão técnica dos resultados. Em paralelo, estudo engenharia de IA aplicada em projetos pessoais. Um deles é o Ragnar, que desenvolvi para responder a perguntas com base em documentos.</p>
             <Link
               to="/projetos/ragnar"
               className="inline-block rounded-sm font-semibold text-primary-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 dark:text-primary-300"

@@ -5,9 +5,8 @@
   "avatar": "/images/avatar-wagner.png",
   "coverImage": "/images/cover.svg",
   "bio": [
-    "Sou arquiteto de sistemas com mais de 25 anos de experiência em TI, com atuação em Java, integração de sistemas e liderança técnica. Participei da entrega de aplicações corporativas em produção, orientando equipes e revisando implementações.",
-    "Atuo na modernização de sistemas legados, com levantamento de aplicações e dependências e apoio à definição da arquitetura futura. Minha experiência inclui Spring, SOA, mensageria com IBM MQ e bancos de dados relacionais, além de projetos com equipes dos Estados Unidos e da Índia.",
-    "Utilizo IA generativa como apoio à análise de código, implementação e documentação, com revisão técnica dos resultados. Também desenvolvo projetos pessoais e sou pós-graduado em Arquitetura e Projetos de Cloud Computing."
+    "Tenho mais de 25 anos de experiência em TI, com atuação em desenvolvimento Java, integração de sistemas e liderança técnica. Participei de entregas de aplicações corporativas, orientando equipes e revisando implementações.",
+    "Minha experiência inclui Spring, SOA, mensageria com IBM MQ e bancos de dados relacionais. Sou pós-graduado em Arquitetura e Projetos de Cloud Computing."
   ],
   "aiSkills": [
     "Integração de modelos de linguagem (LLMs)",
@@ -52,7 +51,7 @@
       "company": "Capgemini",
       "role": "Arquiteto Soluções de Sistemas II",
       "period": "novembro de 2021 – atual",
-      "description": "Modernização de sistemas legados, liderança técnica em migrações para WebSphere 9 e adequação ao CNPJ alfanumérico, além de análise e documentação com apoio de IA."
+      "description": "Lidero tecnicamente uma iniciativa de modernização e migração de um sistema legado em mainframe para a AWS. Uso IA generativa para acelerar o levantamento de aplicações e dependências, documentar o cenário atual e apoiar a definição da arquitetura futura, com revisão técnica dos resultados. Também liderei a migração de aplicações para o IBM WebSphere 9 e atuei na adequação de sistemas ao CNPJ alfanumérico."
     },
     {
       "company": "Proxxi Tecnologia",

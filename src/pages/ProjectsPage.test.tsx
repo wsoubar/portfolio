@@ -34,13 +34,14 @@ describe('ProjectsPage', () => {
     })
   })
 
-  it('renders page title', () => {
+  it('apresenta o catálogo como projetos pessoais de estudo', () => {
     render(
       <BrowserRouter>
         <ProjectsPage />
       </BrowserRouter>
     )
-    expect(screen.getByText(/Projetos/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Projetos', level: 1 })).toBeInTheDocument()
+    expect(screen.getByText('Projetos pessoais de estudo em arquitetura, desenvolvimento e IA aplicada.')).toBeInTheDocument()
   })
 
   it('renders all projects initially', () => {

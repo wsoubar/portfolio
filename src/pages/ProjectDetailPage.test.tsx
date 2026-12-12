@@ -75,6 +75,9 @@ describe('ProjectDetailPage', () => {
     const user = userEvent.setup()
     renderDetail('ragnar')
 
+    const title = screen.getByRole('heading', { level: 1, name: 'Ragnar' })
+    expect(title.closest('header')).toContainElement(screen.getByText(/^Projeto pessoal de estudo/))
+
     const glossary = screen.getByRole('region', { name: 'Glossário' })
     expect(screen.getByRole('region', { name: 'Tecnologias' }).nextElementSibling).toBe(glossary)
     expect(glossary).toHaveTextContent('ERR-784')
