@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { ProjectDetailPage } from './ProjectDetailPage'
@@ -65,5 +66,25 @@ describe('ProjectDetailPage', () => {
     expect(screen.getByRole('link', { name: sourceLabel })).toHaveAttribute('href', sourceUrl)
     expect(screen.getByRole('link', { name: 'Ver Código' })).toHaveAttribute('href', project.repoUrl)
     expect(screen.queryByRole('link', { name: 'Ver Demo' })).not.toBeInTheDocument()
+    if (id === 'fintech') expect(screen.queryByRole('region', { name: 'Glossário' })).not.toBeInTheDocument()
+  })
+
+  it('leva os termos marcados no Ragnar ao glossário depois das tecnologias', async () => {
+    const ragnar = projectsData.find(({ id }) => id === 'ragnar')!
+    useProjectsStore.setState({ projects: [ragnar] })
+    const user = userEvent.setup()
+    renderDetail('ragnar')
+
+    const glossary = screen.getByRole('region', { name: 'Glossário' })
+    expect(screen.getByRole('region', { name: 'Tecnologias' }).nextElementSibling).toBe(glossary)
+    expect(glossary).toHaveTextContent('ERR-784')
+    for (const [term, id] of [['Haystack', 'nota-haystack'], ['BM25', 'nota-bm25']]) {
+      const link = screen.getByRole('link', { name: `${term}*` })
+      const heading = screen.getByRole('heading', { name: term, level: 3 })
+      expect(link).toHaveAttribute('href', `/projetos/ragnar#${id}`)
+      expect(glossary).toContainElement(heading)
+      await user.click(link)
+      expect(heading).toHaveFocus()
+    }
   })
 })

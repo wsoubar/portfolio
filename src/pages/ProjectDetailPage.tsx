@@ -1,4 +1,5 @@
 import { ProjectImage } from '../components/ui/ProjectImage'
+import { RagnarDecision, RagnarGlossary } from '../components/sections/RagnarGlossary'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Badge } from '../components/ui/Badge'
@@ -29,6 +30,7 @@ export function ProjectDetailPage() {
   }
 
   const projectCase = projectCases[project.id]
+  const isRagnar = project.id === 'ragnar'
 
   return (
     <div className="container mx-auto px-4 py-8 sm:py-10">
@@ -92,7 +94,7 @@ export function ProjectDetailPage() {
                 </div>
                 <div>
                   <h3 className="mb-1 font-semibold text-gray-900 dark:text-gray-100">Decisão técnica</h3>
-                  <p>{projectCase.decision}</p>
+                  <p>{isRagnar ? <RagnarDecision text={projectCase.decision} /> : projectCase.decision}</p>
                 </div>
               </div>
               <div>
@@ -132,6 +134,8 @@ export function ProjectDetailPage() {
             </ul>
           </section>
         )}
+
+        {isRagnar && <RagnarGlossary />}
 
         <Link
           to="/projetos"
