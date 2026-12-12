@@ -6,8 +6,10 @@ import { useProjectsStore } from '../store/projects'
 export function ProjectsPage() {
   const [filtersOpen, setFiltersOpen] = useState(false)
   const projects = useProjectsStore((state) => state.projects)
-  const activeTag = useProjectsStore((state) => state.activeTag)
-  const setActiveTag = useProjectsStore((state) => state.setActiveTag)
+  const activeTags = useProjectsStore((state) => state.activeTags)
+  const toggleTag = useProjectsStore((state) => state.toggleTag)
+  const clearTags = useProjectsStore((state) => state.clearTags)
+  const showAll = activeTags.length === 0
   const getFilteredProjects = useProjectsStore((state) => state.getFilteredProjects)
   const getAllTags = useProjectsStore((state) => state.getAllTags)
 
@@ -36,16 +38,16 @@ export function ProjectsPage() {
               aria-controls="project-filters"
               className="flex min-h-11 w-full items-center justify-between gap-4 text-left font-semibold text-gray-800 dark:text-gray-100"
             >
-              <span>Filtros <span className="ml-2 text-sm font-normal text-gray-600 dark:text-gray-400">{activeTag ? `Tecnologia: ${activeTag}` : 'Todas as tecnologias'}</span></span>
+              <span>Filtros <span className="ml-2 text-sm font-normal text-gray-600 dark:text-gray-400">{showAll ? 'Todas as tecnologias' : activeTags.join(', ')}</span></span>
               <span aria-hidden="true" className={`text-xl transition-transform ${filtersOpen ? 'rotate-180' : ''}`}>⌄</span>
             </button>
             <div id="project-filters" hidden={!filtersOpen}>
             <div className="flex flex-wrap justify-center gap-2 border-t border-gray-200 pt-4 dark:border-gray-700">
             <button
-              onClick={() => setActiveTag(null)}
-              aria-pressed={activeTag === null}
+              onClick={clearTags}
+              aria-pressed={showAll}
               className={`min-h-11 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                activeTag === null
+                showAll
                   ? 'bg-primary-600 text-white'
                   : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
               }`}
@@ -55,10 +57,10 @@ export function ProjectsPage() {
             {allTags.map((tag) => (
               <button
                 key={tag}
-                onClick={() => setActiveTag(tag)}
-                aria-pressed={activeTag === tag}
+                onClick={() => toggleTag(tag)}
+                aria-pressed={activeTags.includes(tag)}
                 className={`min-h-11 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                  activeTag === tag
+                  activeTags.includes(tag)
                     ? 'bg-primary-600 text-white'
                     : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
                 }`}
@@ -72,7 +74,7 @@ export function ProjectsPage() {
         )}
 
         {/* Grid de projetos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredProjects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -81,7 +83,7 @@ export function ProjectsPage() {
               transition={{ duration: 0.3, delay: index * 0.1 }}
               layout
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} catalog />
             </motion.div>
           ))}
         </div>
@@ -89,11 +91,11 @@ export function ProjectsPage() {
         {filteredProjects.length === 0 && (
           <div className="text-center py-12">
             <p className="text-gray-500 dark:text-gray-400">
-              {projects.length === 0 ? 'Projetos em preparação para apresentação.' : 'Nenhum projeto encontrado com essa tag.'}
+              {projects.length === 0 ? 'Projetos em preparação para apresentação.' : 'Nenhum projeto encontrado com os filtros selecionados.'}
             </p>
             {projects.length > 0 && (
               <button
-                onClick={() => setActiveTag(null)}
+                onClick={clearTags}
                 className="mt-4 text-primary-600 dark:text-primary-400 hover:underline"
               >
                 Ver todos os projetos

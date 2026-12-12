@@ -12,7 +12,16 @@ const coverColors: Record<string, string> = {
   rtop: 'from-[#352b2b] to-[#674a42]',
 }
 
-export function ProjectImage({ project, compact = false }: { project: Project; compact?: boolean }) {
+export function ProjectImage({ project, compact = false, catalog = false }: { project: Project; compact?: boolean; catalog?: boolean }) {
+  if (catalog) {
+    const classes = 'h-24 w-full rounded-lg sm:h-28'
+    return project.image ? (
+      <img src={project.image} alt="" className={`${classes} object-cover`} />
+    ) : (
+      <div aria-hidden="true" data-project={project.id} className={`project-cover ${classes}`} />
+    )
+  }
+
   const aspect = compact ? 'h-24 sm:h-32' : 'aspect-video'
   return project.image ? (
     <img src={project.image} alt={project.title} className={`w-full ${aspect} object-cover`} />

@@ -16,3 +16,14 @@ describe('ProjectImage', () => {
     expect(screen.getByRole('img', { name: 'Projeto exemplo' })).toHaveClass('h-24', 'sm:h-32')
   })
 })
+
+it('mantém a imagem cadastrada como capa decorativa no catálogo', () => {
+  const { container } = render(
+    <ProjectImage project={{ ...project, image: '/exemplo.png' }} catalog />,
+  )
+
+  const image = container.querySelector('img')
+  expect(image).toHaveAttribute('src', '/exemplo.png')
+  expect(image).toHaveAttribute('alt', '')
+  expect(image).toHaveClass('h-24', 'sm:h-28', 'object-cover')
+})

@@ -10,7 +10,7 @@ import { HomePage } from './HomePage'
 
 const titles = ['Ragnar', 'Fintech', 'MathApp', 'Jubarte', 'Crypt:It', 'BugFlow', 'ORC', 'Greenmond', 'Cardápio Digital', 'Block Rush', 'Neon District', 'Sereno Sudoku', 'rtop']
 
-beforeEach(() => useProjectsStore.setState({ projects, activeTag: null }))
+beforeEach(() => useProjectsStore.setState({ projects, activeTags: [] }))
 
 describe('Projetos reais do portfólio', () => {
   it('exibe os projetos na ordem definida para o portfólio', () => {

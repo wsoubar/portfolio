@@ -5,8 +5,9 @@ import { saveToStorage } from '../utils/storage'
 
 interface ProjectsStore {
   projects: Project[]
-  activeTag: string | null
-  setActiveTag: (tag: string | null) => void
+  activeTags: string[]
+  toggleTag: (tag: string) => void
+  clearTags: () => void
   getFilteredProjects: () => Project[]
   getAllTags: () => string[]
 }
@@ -17,12 +18,17 @@ function getInitialProjects(): Project[] {
 
 export const useProjectsStore = create<ProjectsStore>((set, get) => ({
   projects: getInitialProjects(),
-  activeTag: null,
-  setActiveTag: (tag) => set({ activeTag: tag }),
+  activeTags: [],
+  toggleTag: (tag) => set(({ activeTags }) => ({
+    activeTags: activeTags.includes(tag)
+      ? activeTags.filter((selected) => selected !== tag)
+      : [...activeTags, tag],
+  })),
+  clearTags: () => set({ activeTags: [] }),
   getFilteredProjects: () => {
-    const { projects, activeTag } = get()
-    if (!activeTag) return projects
-    return projects.filter((p) => p.tags.includes(activeTag))
+    const { projects, activeTags } = get()
+    if (activeTags.length === 0) return projects
+    return projects.filter((p) => activeTags.every((tag) => p.tags.includes(tag)))
   },
   getAllTags: () => {
     const { projects } = get()

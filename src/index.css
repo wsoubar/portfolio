@@ -33,3 +33,76 @@
   outline: 3px solid var(--color-primary-500);
   outline-offset: 3px;
 }
+
+.project-cover {
+  background: linear-gradient(125deg, #334155, #94a3b8);
+}
+
+.project-cover[data-project='ragnar'] {
+  background: radial-gradient(circle at 66% 70%, #f9a8d4, transparent 28%),
+    repeating-radial-gradient(ellipse at 66% 70%, #ffffff45 0 1px, transparent 2px 13px),
+    linear-gradient(120deg, #312e81, #9333ea 65%, #db2777);
+}
+
+.project-cover[data-project='fintech'] {
+  background: linear-gradient(135deg, transparent 50%, #a7f3d055 50% 64%, transparent 64%),
+    linear-gradient(145deg, #022c22 12%, #047857 55%, #6ee7b7);
+}
+
+.project-cover[data-project='mathapp'] {
+  background: linear-gradient(#ffffff45 1px, transparent 1px) center / 18px 18px,
+    linear-gradient(90deg, #ffffff45 1px, transparent 1px) center / 18px 18px,
+    linear-gradient(120deg, #1e40af, #38bdf8);
+}
+
+.project-cover[data-project='jubarte'] {
+  background: radial-gradient(ellipse at 24% 125%, #cffafe 0 27%, #22d3ee 28% 39%, transparent 40%),
+    radial-gradient(ellipse at 73% 130%, #14b8a6 0 47%, transparent 48%),
+    linear-gradient(125deg, #155e75, #67e8f9);
+}
+
+.project-cover[data-project='crypt-it'] {
+  background: repeating-linear-gradient(112deg, transparent 0 16px, #c4b5fd50 17px 18px, transparent 19px 27px),
+    linear-gradient(115deg, #1e1b4b, #6d28d9);
+}
+
+.project-cover[data-project='nexo-hefesto'] {
+  background: radial-gradient(circle at 3px 3px, #fff9 1px, transparent 2px) center / 17px 17px,
+    linear-gradient(115deg, #9f1239, #fb7185);
+}
+
+.project-cover[data-project='orc'] {
+  background: conic-gradient(from 45deg at 70% 70%, #fcd34d, #f59e0b, #78350f, #fcd34d);
+}
+
+.project-cover[data-project='greenmond'] {
+  background: radial-gradient(ellipse at 17% 126%, #1a2e05 0 46%, transparent 47%),
+    radial-gradient(ellipse at 81% 165%, #3f6212 0 61%, transparent 62%),
+    linear-gradient(115deg, #365314, #bef264);
+}
+
+.project-cover[data-project='cardapio-digital'] {
+  background: radial-gradient(circle at 78% 55%, #fdba74 0 14px, #fff7ed 15px 25px, #fed7aa 26px 42px, transparent 43px),
+    linear-gradient(125deg, #c2410c, #fb923c 60%, #fed7aa);
+}
+
+.project-cover[data-project='block-rush'] {
+  background: conic-gradient(#60a5fa 0 25%, #4f46e5 0 50%, #c084fc 0 75%, #2563eb 0) 0 0 / 48px 48px;
+}
+
+.project-cover[data-project='neon-district'] {
+  background: linear-gradient(167deg, transparent 0 45%, #f9a8d4 46% 47%, transparent 48%),
+    linear-gradient(13deg, transparent 0 47%, #67e8f9 48% 49%, transparent 50%),
+    linear-gradient(110deg, #172554, #701a75 60%, #db2777);
+}
+
+.project-cover[data-project='sereno-sudoku'] {
+  background: linear-gradient(#065f4633 1px, transparent 1px) center / 24px 24px,
+    linear-gradient(90deg, #065f4633 1px, transparent 1px) center / 24px 24px,
+    linear-gradient(120deg, #ccfbf1, #99f6e4 60%, #a5b4fc);
+}
+
+.project-cover[data-project='rtop'] {
+  background: repeating-linear-gradient(90deg, #052e16aa 0 5px, transparent 5px 13px),
+    linear-gradient(165deg, #052e16 0 35%, #15803d 36% 65%, #bef264);
+}

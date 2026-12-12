@@ -37,7 +37,7 @@ describe('Projects Store', () => {
           year: '2024',
         },
       ],
-      activeTag: null,
+      activeTags: [],
     })
   })
 
@@ -51,14 +51,14 @@ describe('Projects Store', () => {
   })
 
   it('filters projects by tag', () => {
-    useProjectsStore.getState().setActiveTag('React')
+    useProjectsStore.getState().toggleTag('React')
     const filtered = useProjectsStore.getState().getFilteredProjects()
     expect(filtered).toHaveLength(2)
     expect(filtered.every(p => p.tags.includes('React'))).toBe(true)
   })
 
   it('returns empty array when no projects match tag', () => {
-    useProjectsStore.getState().setActiveTag('Vue')
+    useProjectsStore.getState().toggleTag('Vue')
     const filtered = useProjectsStore.getState().getFilteredProjects()
     expect(filtered).toHaveLength(0)
   })
@@ -73,13 +73,13 @@ describe('Projects Store', () => {
   })
 
   it('sets active tag', () => {
-    useProjectsStore.getState().setActiveTag('React')
-    expect(useProjectsStore.getState().activeTag).toBe('React')
+    useProjectsStore.getState().toggleTag('React')
+    expect(useProjectsStore.getState().activeTags).toEqual(['React'])
   })
 
   it('clears active tag', () => {
-    useProjectsStore.getState().setActiveTag('React')
-    useProjectsStore.getState().setActiveTag(null)
-    expect(useProjectsStore.getState().activeTag).toBeNull()
+    useProjectsStore.getState().toggleTag('React')
+    useProjectsStore.getState().clearTags()
+    expect(useProjectsStore.getState().activeTags).toEqual([])
   })
 })

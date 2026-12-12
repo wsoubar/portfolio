@@ -102,3 +102,21 @@ describe('ProjectCard', () => {
     expect(screen.queryByText(/^\d{4}$/)).not.toBeInTheDocument()
   })
 })
+
+it('sobrepõe o nome ao centro da capa compacta no catálogo', () => {
+  const { container } = render(
+    <BrowserRouter>
+      <ProjectCard project={{ ...mockProject, id: 'ragnar', image: undefined }} catalog />
+    </BrowserRouter>,
+  )
+  const title = screen.getByRole('heading', { name: mockProject.title })
+  const cover = container.querySelector('[data-project="ragnar"]')
+
+  expect(title.parentElement?.previousElementSibling).toBe(cover)
+  expect(title.parentElement).toHaveClass('absolute', 'inset-0', 'place-items-center')
+  expect(screen.getByText('2024')).toBeInTheDocument()
+  expect(cover).toHaveClass('h-24', 'sm:h-28')
+  expect(cover).toHaveAttribute('aria-hidden', 'true')
+  expect(screen.getByText(mockProject.description)).toBeInTheDocument()
+  expect(screen.getByRole('link')).toHaveAttribute('href', '/projetos/ragnar')
+})

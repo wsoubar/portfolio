@@ -30,7 +30,7 @@ describe('ProjectsPage', () => {
           year: '2023',
         },
       ],
-      activeTag: null,
+      activeTags: [],
     })
   })
 
@@ -87,8 +87,6 @@ describe('ProjectsPage', () => {
 
   it('shows all projects when "Todos" is clicked', async () => {
     const user = userEvent.setup()
-    useProjectsStore.getState().setActiveTag('React')
-    
     render(
       <BrowserRouter>
         <ProjectsPage />
@@ -96,7 +94,29 @@ describe('ProjectsPage', () => {
     )
 
     await user.click(screen.getByRole('button', { name: /filtros/i }))
-    await user.click(screen.getByRole('button', { name: /^todos$/i }))
+    const react = screen.getByRole('button', { name: 'React' })
+    const node = screen.getByRole('button', { name: 'Node.js' })
+    const todos = screen.getByRole('button', { name: 'Todos' })
+
+    await user.click(react)
+    await user.click(node)
+    expect(react).toHaveAttribute('aria-pressed', 'true')
+    expect(node).toHaveAttribute('aria-pressed', 'true')
+    expect(todos).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByText(/Nenhum projeto encontrado/)).toBeInTheDocument()
+
+    await user.click(node)
+    expect(node).toHaveAttribute('aria-pressed', 'false')
+    expect(react).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('React Project')).toBeInTheDocument()
+    expect(screen.queryByText('Node Project')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'TypeScript' }))
+    expect(screen.getByText('React Project')).toBeInTheDocument()
+    await user.click(todos)
+    expect(todos).toHaveAttribute('aria-pressed', 'true')
+    expect(react).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByRole('button', { name: 'TypeScript' })).toHaveAttribute('aria-pressed', 'false')
     
     expect(screen.getByText('React Project')).toBeInTheDocument()
     expect(screen.getByText('Node Project')).toBeInTheDocument()
@@ -105,7 +125,7 @@ describe('ProjectsPage', () => {
 
 describe('ProjectsPage without approved projects', () => {
   it('shows the preparation message without filters or fake cards', () => {
-    useProjectsStore.setState({ projects: [], activeTag: null })
+    useProjectsStore.setState({ projects: [], activeTags: [] })
     render(<BrowserRouter><ProjectsPage /></BrowserRouter>)
     expect(screen.getByText('Projetos em preparação para apresentação.')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Todos' })).not.toBeInTheDocument()
