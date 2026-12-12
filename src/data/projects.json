@@ -5,7 +5,25 @@
     "repoUrl": "https://github.com/wsoubar/ragnar",
     "description": "Aplicação de perguntas e respostas sobre documentos com RAG e avaliação de respostas.",
     "longDescription": "Projeto pessoal de engenharia de IA generativa. O Ragnar divide documentos em trechos, gera embeddings com Ollama e indexa os trechos no Chroma. Ao receber uma pergunta, recupera trechos por busca semântica ou híbrida e os fornece ao modelo de linguagem para gerar uma resposta. A aplicação mostra os trechos recuperados e sua localização no documento. Também permite comparar execuções de avaliação com diferentes estratégias de recuperação e revisar as respostas com base nas fontes.",
-    "tags": ["IA generativa", "RAG", "Python", "FastAPI", "Ollama", "Chroma"],
+    "tags": [
+      "IA generativa",
+      "RAG",
+      "Python",
+      "FastAPI",
+      "Haystack",
+      "Ollama",
+      "Chroma",
+      "SQLite",
+      "Pydantic",
+      "Uvicorn",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Docker Compose",
+      "pytest",
+      "Vitest",
+      "React Testing Library"
+    ],
     "featured": true
   },
   {
@@ -14,7 +32,29 @@
     "repoUrl": "https://github.com/wsoubar/fintech",
     "description": "Banco digital didático com valores fictícios e Pix interno.",
     "longDescription": "Projeto pessoal de estudo que simula um banco digital com cadastro, contas, extrato e transferências por Pix interno. A interface Angular se integra a uma API Java com Spring Boot; o projeto também explora segurança, antifraude, eventos e persistência em PostgreSQL. Todas as movimentações utilizam valores fictícios.",
-    "tags": ["Java", "Spring Boot", "Angular", "PostgreSQL", "Kafka", "Redis"],
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "Angular",
+      "PostgreSQL",
+      "Kafka",
+      "Redis",
+      "TypeScript",
+      "RxJS",
+      "Spring Security",
+      "OAuth 2.0",
+      "Flyway",
+      "OpenAPI",
+      "Maven",
+      "Docker Compose",
+      "Micrometer",
+      "Prometheus",
+      "Grafana",
+      "JUnit",
+      "Testcontainers",
+      "Vitest",
+      "Playwright"
+    ],
     "featured": false
   },
   {
@@ -27,7 +67,18 @@
     "tags": [
       "Next.js",
       "React",
-      "TypeScript"
+      "TypeScript",
+      "Tailwind CSS",
+      "React Hook Form",
+      "Zod",
+      "Recharts",
+      "decimal.js",
+      "date-fns",
+      "Vitest",
+      "Playwright",
+      "axe-core",
+      "GitHub Actions",
+      "GitHub Pages"
     ],
     "featured": true
   },
@@ -40,7 +91,23 @@
     "longDescription": "Aplicação de organização financeira com interface React e integração ao Supabase. O projeto reúne organização de contas e categorias, incluindo busca e filtros para facilitar a consulta das categorias.",
     "tags": [
       "React",
-      "Supabase"
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
+      "shadcn/ui",
+      "TanStack Query",
+      "React Hook Form",
+      "Zod",
+      "Recharts",
+      "React-pdf",
+      "Flyway",
+      "PGlite",
+      "Vitest",
+      "Playwright",
+      "GitHub Pages"
     ],
     "featured": false
   },
@@ -51,21 +118,49 @@
     "repoUrl": "https://github.com/wsoubar/crypt-it/",
     "description": "Criptografia local de textos no navegador e no terminal.",
     "longDescription": "Ferramenta para criptografar e descriptografar textos com uma senha antes de armazená-los em serviços de notas ou arquivos. A interface web estática e a CLI em TypeScript compartilham um módulo que usa a Web Crypto API com AES-256-GCM. O processamento é local.",
-    "tags": ["JavaScript", "TypeScript", "Node.js", "Web Crypto API"],
+    "tags": [
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "Web Crypto API",
+      "AES-256-GCM",
+      "PBKDF2",
+      "HTML",
+      "CSS",
+      "Web Storage API",
+      "Python",
+      "pexpect",
+      "Playwright",
+      "GitHub Actions",
+      "GitHub Pages"
+    ],
     "featured": false
   },
   {
     "id": "nexo-hefesto",
     "title": "BugFlow",
     "repoUrl": "https://github.com/wsoubar/bugflow",
-    "description": "Gestão de projetos e bugs com backend Java e diferentes interfaces web.",
-    "longDescription": "Uma aplicação voltada à organização de projetos e ao acompanhamento de bugs. O projeto explora regras de negócio em Java e Spring Boot, persistência em PostgreSQL e interfaces com React e Thymeleaf.",
+    "description": "Gestão de projetos e bugs com backend Java e interface React.",
+    "longDescription": "Uma aplicação voltada à organização de projetos e ao acompanhamento de bugs. O projeto explora regras de negócio em Java e Spring Boot, persistência em PostgreSQL com migrações Flyway e uma interface React com TypeScript.",
     "tags": [
       "Java",
       "Spring Boot",
       "PostgreSQL",
       "React",
-      "Thymeleaf"
+      "TypeScript",
+      "Vite",
+      "Spring Security",
+      "Spring Session",
+      "Spring Data JPA",
+      "Flyway",
+      "OpenAPI",
+      "Apache PDFBox",
+      "Maven",
+      "Docker Compose",
+      "Nginx",
+      "Testcontainers",
+      "Vitest",
+      "React Testing Library"
     ],
     "featured": true
   },
@@ -75,7 +170,19 @@
     "repoUrl": "https://github.com/wsoubar/my-rest-client",
     "description": "Cliente HTTP local para criar e organizar requisições.",
     "longDescription": "ORC (Our Rest Client) é um cliente HTTP local para enviar requisições e consultar respostas. Permite organizar requisições em coleções, configurar ambientes e variáveis e importar comandos curl ou coleções do Insomnia. Desenvolvido com Java, Spring Boot, React e TypeScript, armazena os dados localmente em SQLite.",
-    "tags": ["Java", "Spring Boot", "React", "TypeScript", "SQLite"],
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "TypeScript",
+      "SQLite",
+      "Spring MVC",
+      "JDBC",
+      "Maven",
+      "Vite",
+      "YAML",
+      "Playwright"
+    ],
     "featured": false
   },
   {
@@ -85,7 +192,20 @@
     "repoUrl": "https://github.com/wsoubar/greenmond",
     "description": "Webcrônica de RPG com cenário, personagens e histórias.",
     "longDescription": "Aplicação web para uma crônica de RPG, com informações sobre a cidade, seus locais, personagens e histórias. Desenvolvida com React e TypeScript, moderniza uma aplicação anterior preservando seu conteúdo e identidade visual.",
-    "tags": ["React", "TypeScript", "Vite"],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
+      "Supabase",
+      "PostgreSQL",
+      "PGlite",
+      "Vitest",
+      "React Testing Library",
+      "GitHub Actions",
+      "GitHub Pages"
+    ],
     "featured": false
   },
   {
@@ -95,7 +215,21 @@
     "repoUrl": "https://github.com/wsoubar/kilo",
     "description": "Cardápio digital para pequenos restaurantes.",
     "longDescription": "MesaJá é uma aplicação de cardápio digital para pequenos restaurantes, desenvolvida com React, TypeScript, Vite e Tailwind CSS. O projeto está em desenvolvimento e propõe pedidos pelo WhatsApp, pagamento via Pix e recursos de fidelidade, com armazenamento local no navegador.",
-    "tags": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
+      "Zustand",
+      "Radix UI",
+      "Motion",
+      "qrcode.react",
+      "Web Storage API",
+      "Playwright",
+      "GitHub Actions",
+      "GitHub Pages"
+    ],
     "featured": false
   },
   {
@@ -108,6 +242,9 @@
       "React",
       "TypeScript",
       "Canvas",
+      "Web Audio API",
+      "Web Storage API",
+      "CSS",
       "Vite",
       "Vitest"
     ],
@@ -123,7 +260,12 @@
       "Phaser",
       "TypeScript",
       "Vite",
-      "Vitest"
+      "Canvas",
+      "Web Audio API",
+      "Web Storage API",
+      "CSS",
+      "Vitest",
+      "Playwright"
     ],
     "featured": false
   },
@@ -137,7 +279,11 @@
       "React",
       "TypeScript",
       "Vite",
-      "Vitest"
+      "Web Workers",
+      "Web Storage API",
+      "CSS",
+      "Vitest",
+      "React Testing Library"
     ],
     "featured": false
   },
@@ -146,10 +292,15 @@
     "title": "rtop",
     "repoUrl": "https://github.com/wsoubar/rtop",
     "description": "Monitor de recursos do Linux com interface no terminal.",
-    "longDescription": "Ferramenta em Rust para acompanhar recursos do sistema pelo terminal. A interface apresenta CPU, memória, armazenamento, rede e processos, utilizando informações do Linux em /proc. Painéis e atalhos permitem ajustar a visualização.",
+    "longDescription": "Ferramenta em Rust para acompanhar recursos do sistema pelo terminal. A interface apresenta CPU, memória, armazenamento, rede e processos, utilizando sysinfo para coletar métricas e Ratatui com Crossterm para exibir os painéis e processar os atalhos.",
     "tags": [
       "Rust",
       "Linux",
+      "Ratatui",
+      "Crossterm",
+      "sysinfo",
+      "Chrono",
+      "Cargo",
       "Terminal"
     ],
     "featured": false
