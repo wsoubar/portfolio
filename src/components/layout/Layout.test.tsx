@@ -20,7 +20,28 @@ describe('rolagem entre páginas', () => {
     await userEvent.setup().click(screen.getByRole('link', { name: 'Saiba mais sobre mim' }))
     expect(screen.getByRole('heading', { name: 'Página Sobre' })).toBeInTheDocument()
     expect(scrollContainer.scrollTop).toBe(0)
+    expect(main).toHaveFocus()
     expect(scrollContainer).toContainElement(screen.getByRole('contentinfo'))
     expect(main.nextElementSibling).toBe(screen.getByRole('contentinfo'))
+  })
+
+  it('permite pular o cabeçalho com Tab e Enter', async () => {
+    const router = createMemoryRouter([{
+      path: '/', element: <Layout />, children: [
+        { index: true, element: <a href="#alvo">Primeiro link do conteúdo</a> },
+      ],
+    }])
+    const user = userEvent.setup()
+    render(<RouterProvider router={router} />)
+    const main = screen.getByRole('main')
+    main.parentElement!.scrollTop = 300
+
+    await user.tab()
+    expect(screen.getByRole('link', { name: 'Ir para o conteúdo' })).toHaveFocus()
+    await user.keyboard('{Enter}')
+    expect(main).toHaveFocus()
+    expect(main.parentElement!.scrollTop).toBe(0)
+    await user.tab()
+    expect(screen.getByRole('link', { name: 'Primeiro link do conteúdo' })).toHaveFocus()
   })
 })

@@ -55,7 +55,7 @@
       "Vitest",
       "Playwright"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "mathapp",
@@ -80,7 +80,7 @@
       "GitHub Actions",
       "GitHub Pages"
     ],
-    "featured": true
+    "featured": false
   },
   {
     "id": "jubarte",
@@ -162,7 +162,7 @@
       "Vitest",
       "React Testing Library"
     ],
-    "featured": true
+    "featured": false
   },
   {
     "id": "orc",

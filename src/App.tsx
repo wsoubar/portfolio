@@ -1,4 +1,5 @@
 import { RouterProvider } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 import { useEffect } from 'react'
 import { router } from './routes'
 import { useThemeStore } from './store/theme'
@@ -10,5 +11,9 @@ export default function App() {
     document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
 
-  return <RouterProvider router={router} />
+  return (
+    <MotionConfig reducedMotion="user">
+      <RouterProvider router={router} />
+    </MotionConfig>
+  )
 }

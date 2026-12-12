@@ -17,11 +17,20 @@ export function ContactPage() {
         className="mx-auto max-w-2xl rounded-3xl border border-gray-200 bg-white px-5 py-10 text-center shadow-xl shadow-primary-900/5 sm:px-12 sm:py-14 dark:border-gray-700 dark:bg-gray-800 dark:shadow-black/20"
       >
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Vamos conversar?</h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400 mb-12">
+        <p className="mb-8 text-lg text-gray-600 dark:text-gray-400 sm:text-xl">
           {socials.length > 0
-            ? 'Para conversar sobre desenvolvimento de aplicações web, utilize um dos canais abaixo.'
+            ? 'Entre em contato para conversar sobre arquitetura de sistemas, modernização de aplicações e IA generativa aplicada.'
             : 'Os canais de contato serão disponibilizados em breve.'}
         </p>
+
+        {email && (
+          <a
+            href={email.url}
+            className="mb-6 inline-flex min-h-11 max-w-full items-center justify-center rounded-xl bg-primary-700 px-5 py-3 text-center font-semibold text-white wrap-anywhere hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600 dark:bg-primary-400 dark:text-gray-950 dark:hover:bg-primary-300"
+          >
+            {emailAddress}
+          </a>
+        )}
 
         <div className="flex flex-wrap justify-center gap-4">
           {otherSocials.map((social, index) => (
@@ -36,20 +45,6 @@ export function ContactPage() {
           ))}
         </div>
 
-        {email && (
-          <div className="mt-10 rounded-2xl border border-primary-100 bg-primary-50/60 p-5 sm:p-8 dark:border-gray-700 dark:bg-gray-900/50">
-            <h2 className="text-2xl font-bold mb-4">Prefere email?</h2>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Você pode me enviar uma mensagem diretamente para:
-            </p>
-            <a
-              href={email.url}
-              className="break-all text-lg sm:text-2xl text-primary-600 dark:text-primary-400 font-semibold hover:underline"
-            >
-              {emailAddress}
-            </a>
-          </div>
-        )}
       </motion.div>
     </div>
   )

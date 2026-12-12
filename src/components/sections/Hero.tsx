@@ -8,7 +8,7 @@ export function Hero() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section className="relative overflow-hidden py-10 sm:py-16 md:py-20">
+    <section className="relative overflow-hidden pt-10 pb-6 sm:pt-16 sm:pb-8">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-primary-100/70 to-transparent dark:from-primary-900/30" />
       <div className="relative container mx-auto px-4">
         <motion.div
@@ -22,18 +22,11 @@ export function Hero() {
             <h1 className="mb-4 py-1 text-3xl font-bold leading-[1.25] tracking-tight text-primary-700 sm:text-5xl md:text-5xl lg:text-6xl dark:text-primary-300">
               {about.name}
             </h1>
-            <p className="mb-1 text-xl font-semibold leading-snug text-gray-800 sm:text-2xl dark:text-gray-100">
+            <p className="mb-3 text-xl font-semibold leading-snug text-gray-800 sm:text-2xl dark:text-gray-100">
               Arquiteto de Sistemas
             </p>
-            <p className="mb-2 text-base leading-snug text-gray-600 dark:text-gray-300">
-              Pós-graduação em Arquitetura e Projetos de Cloud Computing
-            </p>
-            <p className="mb-4 text-base font-medium text-gray-700 dark:text-gray-200">
-              <span className="whitespace-nowrap">Java e Spring Boot&nbsp;·</span>{' '}
-              <span className="whitespace-nowrap">IA Generativa</span>
-            </p>
             <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg md:mx-0 dark:text-gray-300">
-              Mais de 25 anos em desenvolvimento de software, com atuação em arquitetura e integração de sistemas. Hoje desenvolvo projetos com IA generativa.
+              Atuo na modernização e integração de sistemas e desenvolvo aplicações com IA generativa.
             </p>
             <div className="flex flex-wrap justify-center gap-3 md:justify-start">
               <Button href="/projetos" variant="primary" newTab={false} className="justify-center shadow-lg shadow-primary-600/25">

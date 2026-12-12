@@ -5,11 +5,11 @@ import { useProjectsStore } from '../../store/projects'
 
 export function FeaturedProjects() {
   const projects = useProjectsStore((state) => state.projects)
-  const featuredProjects = projects.filter((p) => p.featured).slice(0, 3)
+  const featuredProjects = projects.filter((p) => p.featured).slice(0, 2)
 
   return (
-    <section className="py-14 sm:py-20">
-      <div className="container mx-auto px-4">
+    <section className="pt-6 pb-8 sm:pt-8 sm:pb-12">
+      <div className="mx-auto max-w-5xl px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -21,7 +21,7 @@ export function FeaturedProjects() {
             <p className="text-center text-gray-600 dark:text-gray-400 mb-12">Projetos em preparação para apresentação.</p>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
             {featuredProjects.map((project, index) => (
               <motion.div
                 key={project.id}
@@ -29,7 +29,7 @@ export function FeaturedProjects() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
               >
-                <ProjectCard project={project} />
+                <ProjectCard project={project} catalog />
               </motion.div>
             ))}
           </div>

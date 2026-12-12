@@ -25,15 +25,17 @@ describe('Projetos reais do portfólio', () => {
     }
   })
 
-  it('exibe Ragnar, MathApp e BugFlow nos destaques da página inicial', () => {
+  it('exibe Ragnar e Fintech logo após a apresentação na página inicial', () => {
     render(<MemoryRouter><HomePage /></MemoryRouter>)
     const projectsLink = screen.getByRole('link', { name: 'Ver Projetos' })
     expect(projectsLink).toHaveAttribute('href', '/projetos')
     expect(projectsLink).not.toHaveAttribute('target', '_blank')
     const featured = screen.getByRole('heading', { name: 'Projetos em Destaque' }).closest('section')
-    expect(Array.from(featured?.querySelectorAll('h3') ?? []).map((heading) => heading.textContent)).toEqual([
-      'Ragnar', 'MathApp', 'BugFlow',
-    ])
+    expect(featured?.previousElementSibling).toContainElement(screen.getByRole('heading', { level: 1 }))
+    expect(featured?.nextElementSibling).toContainElement(screen.getByRole('heading', { name: 'Sobre Mim' }))
+    expect(Array.from(featured?.querySelectorAll('h3') ?? []).map((heading) => heading.textContent)).toEqual(['Ragnar', 'Fintech'])
+    expect(screen.getByRole('link', { name: /Ragnar/ })).toHaveAttribute('href', '/projetos/ragnar')
+    expect(screen.getByRole('link', { name: /Fintech/ })).toHaveAttribute('href', '/projetos/fintech')
     expect(screen.queryByRole('heading', { name: 'A Seita' })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'rtop' })).not.toBeInTheDocument()
   })
@@ -43,13 +45,15 @@ describe('Projetos reais do portfólio', () => {
     render(<MemoryRouter><ProjectsPage /></MemoryRouter>)
     await user.click(screen.getByRole('button', { name: /Filtros/ }))
     expect(screen.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'true')
+    await user.type(screen.getByRole('searchbox', { name: 'Buscar tecnologia' }), 'Rust')
     await user.click(screen.getByRole('button', { name: 'Rust' }))
     expect(screen.getByRole('button', { name: 'Rust' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'Todos' })).toHaveAttribute('aria-pressed', 'false')
     expect(screen.getByRole('heading', { name: 'rtop' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'MathApp' })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /Filtros/ }))
-    expect(screen.getByRole('button', { name: /Filtros.*Rust/ })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('button', { name: 'Remover filtro Rust' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Filtros' })).toHaveAttribute('aria-expanded', 'false')
     await user.click(screen.getByRole('button', { name: /Filtros/ }))
     await user.click(screen.getByRole('button', { name: 'Todos' }))
     expect(screen.getByRole('heading', { name: 'MathApp' })).toBeInTheDocument()
@@ -63,7 +67,11 @@ describe('Projetos reais do portfólio', () => {
         <Routes><Route path="/projetos/:id" element={<ProjectDetailPage />} /></Routes>
       </MemoryRouter>)
       expect(screen.getByRole('heading', { name: project.title })).toBeInTheDocument()
-      expect(screen.getByText(project.longDescription)).toBeInTheDocument()
+      if (project.id === 'ragnar' || project.id === 'fintech') {
+        expect(screen.getByRole('heading', { name: 'Estudo de caso' })).toBeInTheDocument()
+      } else {
+        expect(screen.getByText(project.longDescription)).toBeInTheDocument()
+      }
       const backLinks = screen.getAllByRole('link', { name: 'Voltar para projetos' })
       expect(backLinks).toHaveLength(2)
       expect(backLinks[1]).toHaveAttribute('href', '/projetos')

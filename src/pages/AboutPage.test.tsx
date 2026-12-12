@@ -28,6 +28,9 @@ describe('AboutPage', () => {
     expect(paragraphs).toHaveLength(2)
     expect(paragraphs?.[0]).toHaveTextContent('migração de dezenas de aplicações para o IBM WebSphere 9')
     expect(paragraphs?.[1]).toHaveTextContent('responder a perguntas com base em documentos.')
+    const ragnar = screen.getByRole('link', { name: 'Conheça o projeto Ragnar' })
+    expect(history).toContainElement(ragnar)
+    expect(ragnar).toHaveAttribute('href', '/projetos/ragnar')
   })
 
   it('renders skills section', () => {
@@ -42,7 +45,6 @@ describe('AboutPage', () => {
     ])
     const aiBlock = screen.getByRole('heading', { name: 'Engenharia de IA generativa' }).parentElement
     expect(Array.from(aiBlock?.querySelectorAll('li') ?? []).map((item) => item.textContent)).toEqual(about.aiSkills)
-    expect(screen.getByRole('link', { name: 'Conheça o projeto Ragnar' })).toHaveAttribute('href', '/projetos/ragnar')
     expect(screen.getByText('Java').closest('li')?.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
     expect(screen.getByText('Liderança técnica')).toBeInTheDocument()
     for (const skill of about.skills.flatMap((category) => category.items)) {

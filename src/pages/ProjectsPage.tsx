@@ -1,10 +1,22 @@
 import { motion } from 'framer-motion'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ProjectCard } from '../components/ui/ProjectCard'
 import { useProjectsStore } from '../store/projects'
 
+const primaryTags = ['IA generativa', 'RAG', 'Java', 'Spring Boot', 'React', 'TypeScript']
+const searchLimit = 8
+
+function normalizeSearch(text: string) {
+  return text.trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{Diacritic}/gu, '')
+}
+
+const filterButtonClass =
+  'min-h-11 rounded-full px-4 py-2 text-sm font-medium transition-colors aria-pressed:bg-primary-600 aria-pressed:text-white aria-pressed:dark:bg-primary-300 aria-pressed:dark:text-primary-900 bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600'
+
 export function ProjectsPage() {
   const [filtersOpen, setFiltersOpen] = useState(false)
+  const [tagSearch, setTagSearch] = useState('')
+  const filterToggle = useRef<HTMLButtonElement>(null)
   const projects = useProjectsStore((state) => state.projects)
   const activeTags = useProjectsStore((state) => state.activeTags)
   const toggleTag = useProjectsStore((state) => state.toggleTag)
@@ -15,6 +27,22 @@ export function ProjectsPage() {
 
   const filteredProjects = getFilteredProjects()
   const allTags = getAllTags()
+  const query = normalizeSearch(tagSearch)
+  const suggestions = [...new Set([...primaryTags.filter((tag) => allTags.includes(tag)), ...allTags])]
+    .slice(0, primaryTags.length)
+  const matchingTags = query
+    ? allTags.filter((tag) => normalizeSearch(tag).includes(query))
+    : []
+  const exactMatch = matchingTags.find((tag) => normalizeSearch(tag) === query)
+  const visibleTags = query
+    ? [...new Set(exactMatch ? [exactMatch, ...matchingTags] : matchingTags)].slice(0, searchLimit)
+    : suggestions
+  const resultCount = filteredProjects.length
+
+  function resetFilters() {
+    clearTags()
+    setTagSearch('')
+  }
 
   return (
     <div className="container mx-auto px-4 py-12 sm:py-16">
@@ -24,52 +52,91 @@ export function ProjectsPage() {
         transition={{ duration: 0.5 }}
       >
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4 text-center">Projetos</h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400 text-center mb-12">
+        <p className="text-xl text-gray-600 dark:text-gray-400 text-center mb-6">
           Conheça alguns dos meus trabalhos
         </p>
 
-        {/* Filtros */}
         {projects.length > 0 && (
-          <div className="mx-auto mb-12 max-w-4xl rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-            <button
-              type="button"
-              onClick={() => setFiltersOpen(!filtersOpen)}
-              aria-expanded={filtersOpen}
-              aria-controls="project-filters"
-              className="flex min-h-11 w-full items-center justify-between gap-4 text-left font-semibold text-gray-800 dark:text-gray-100"
-            >
-              <span>Filtros <span className="ml-2 text-sm font-normal text-gray-600 dark:text-gray-400">{showAll ? 'Todas as tecnologias' : activeTags.join(', ')}</span></span>
-              <span aria-hidden="true" className={`text-xl transition-transform ${filtersOpen ? 'rotate-180' : ''}`}>⌄</span>
-            </button>
-            <div id="project-filters" hidden={!filtersOpen}>
-            <div className="flex flex-wrap justify-center gap-2 border-t border-gray-200 pt-4 dark:border-gray-700">
-            <button
-              onClick={clearTags}
-              aria-pressed={showAll}
-              className={`min-h-11 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                showAll
-                  ? 'bg-primary-600 text-white'
-                  : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
-              }`}
-            >
-              Todos
-            </button>
-            {allTags.map((tag) => (
-              <button
-                key={tag}
-                onClick={() => toggleTag(tag)}
-                aria-pressed={activeTags.includes(tag)}
-                className={`min-h-11 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                  activeTags.includes(tag)
-                    ? 'bg-primary-600 text-white'
-                    : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600'
-                }`}
-              >
-                {tag}
-              </button>
-            ))}
+          <div className="mx-auto mb-6 max-w-7xl">
+            <div className="rounded-2xl border border-gray-200 bg-white px-4 py-2 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+              <div className="flex flex-wrap items-center justify-between gap-x-4">
+                <button
+                  ref={filterToggle}
+                  type="button"
+                  onClick={() => setFiltersOpen((open) => !open)}
+                  aria-expanded={filtersOpen}
+                  aria-controls="project-filters"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md font-semibold text-gray-800 dark:text-gray-100"
+                >
+                  Filtros
+                  <span aria-hidden="true" className={`text-xl transition-transform ${filtersOpen ? 'rotate-180' : ''}`}>⌄</span>
+                </button>
+                <p role="status" className="py-2 text-sm text-gray-600 dark:text-gray-400">
+                  {resultCount === 1 ? '1 projeto encontrado' : `${resultCount} projetos encontrados`}
+                </p>
+              </div>
+
+              <div id="project-filters" hidden={!filtersOpen}>
+                <div className="space-y-3 border-t border-gray-200 py-3 dark:border-gray-700">
+                  <label htmlFor="project-tag-search" className="block text-sm font-medium text-gray-800 dark:text-gray-100">
+                    Buscar tecnologia
+                  </label>
+                  <input
+                    id="project-tag-search"
+                    type="search"
+                    value={tagSearch}
+                    onChange={(event) => setTagSearch(event.target.value)}
+                    placeholder="Ex.: PostgreSQL"
+                    className="min-h-11 w-full rounded-lg border border-gray-300 bg-white px-3 text-base text-gray-900 placeholder:text-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 sm:max-w-sm dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-400"
+                  />
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" onClick={resetFilters} aria-pressed={showAll} className={filterButtonClass}>
+                      Todos
+                    </button>
+                    {visibleTags.map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => toggleTag(tag)}
+                        aria-pressed={activeTags.includes(tag)}
+                        className={filterButtonClass}
+                      >
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                  {query && matchingTags.length === 0 && (
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Nenhuma tecnologia encontrada.</p>
+                  )}
+                  {matchingTags.length > searchLimit && (
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                      Mostrando {searchLimit} de {matchingTags.length} tecnologias. Refine a busca para ver outras.
+                    </p>
+                  )}
+                </div>
+              </div>
             </div>
-            </div>
+
+            {!showAll && (
+              <ul aria-label="Filtros selecionados" className="mt-3 flex flex-wrap gap-2">
+                {activeTags.map((tag) => (
+                  <li key={tag}>
+                    <button
+                      type="button"
+                      aria-label={`Remover filtro ${tag}`}
+                      onClick={() => {
+                        toggleTag(tag)
+                        filterToggle.current?.focus()
+                      }}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-3 text-sm font-medium text-primary-800 hover:bg-primary-100 dark:border-primary-600 dark:bg-primary-900 dark:text-primary-200 dark:hover:bg-primary-800"
+                    >
+                      {tag}
+                      <span aria-hidden="true" className="text-base">×</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         )}
 
@@ -95,7 +162,7 @@ export function ProjectsPage() {
             </p>
             {projects.length > 0 && (
               <button
-                onClick={clearTags}
+                onClick={resetFilters}
                 className="mt-4 text-primary-600 dark:text-primary-400 hover:underline"
               >
                 Ver todos os projetos

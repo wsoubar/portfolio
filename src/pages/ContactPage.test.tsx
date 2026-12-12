@@ -14,7 +14,6 @@ describe('ContactPage', () => {
     expect(screen.getByRole('heading', { name: /Vamos conversar/ })).toBeInTheDocument()
     expect(screen.getByText(/canais de contato serão disponibilizados/)).toBeInTheDocument()
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
-    expect(screen.queryByText(/Prefere email/)).not.toBeInTheDocument()
   })
 
   it('derives the email address and action from the configured contact', () => {
@@ -32,14 +31,17 @@ describe('ContactPage', () => {
     ])
     render(<ContactPage />)
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/example')
-    expect(screen.queryByText(/Prefere email/)).not.toBeInTheDocument()
+    expect(screen.getAllByRole('link')).toHaveLength(1)
   })
 
   it('exibe os canais informados no perfil', () => {
     vi.mocked(useSocials).mockReturnValue(socials)
     render(<ContactPage />)
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/wagner-de-souza-barbosa-91032739')
-    expect(screen.getByRole('link', { name: 'wsoubar@gmail.com' })).toHaveAttribute('href', 'mailto:wsoubar@gmail.com')
+    expect(screen.getByText(/arquitetura de sistemas, modernização de aplicações e IA generativa aplicada/)).toBeInTheDocument()
+    const email = screen.getByRole('link', { name: 'wsoubar@gmail.com' })
+    expect(email).toHaveAttribute('href', 'mailto:wsoubar@gmail.com')
+    expect(screen.getAllByRole('link')[0]).toBe(email)
     expect(screen.queryByRole('link', { name: 'Email' })).not.toBeInTheDocument()
   })
 })
