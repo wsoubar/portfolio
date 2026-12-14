@@ -1,3 +1,5 @@
+import { englishSkills } from '../data/about.en-US'
+import { useLocale } from '../i18n/locale'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Avatar } from '../components/ui/Avatar'
@@ -5,6 +7,7 @@ import { SkillIcon } from '../components/ui/SkillIcon'
 import { useAbout } from '../hooks/useAbout'
 
 export function AboutPage() {
+  const { locale, copy, paths } = useLocale()
   const about = useAbout()
   const experienceCards = about.experience.map((exp) => (
     <div key={exp.company + exp.period} className="border-l-2 border-accent/60 pl-5 sm:pl-6 dark:border-accent-light/70">
@@ -45,28 +48,28 @@ export function AboutPage() {
         </div>
 
         <section className="max-w-3xl mx-auto mb-12">
-          <h2 className="text-2xl font-bold tracking-tight mb-6">Minha História</h2>
+          <h2 className="text-2xl font-bold tracking-tight mb-6">{copy.story}</h2>
           <div className="space-y-4 text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
-            <p>Comecei a participar de decisões de arquitetura quando ainda trabalhava como desenvolvedor Java. Em um projeto que levava horas para compilar, ajudei a definir mudanças na arquitetura, entre elas a substituição de EJB 1.x por serviços.</p>
-            <p>Ao longo da minha trajetória, assumi responsabilidades de liderança técnica em desenvolvimento e modernização. Liderei tecnicamente a migração de aplicações para o IBM WebSphere 9 e atuei na adequação de sistemas ao CNPJ alfanumérico.</p>
-            <p>Hoje uso IA generativa no trabalho para apoiar a análise e a documentação, com revisão técnica dos resultados. Em paralelo, estudo engenharia de IA aplicada em projetos pessoais. Um deles é o Ragnar, que desenvolvi para responder a perguntas com base em documentos.</p>
+            <p>{copy.storyStart}</p>
+            <p>{copy.storyLeadership}</p>
+            <p>{copy.storyAI}</p>
             <Link
-              to="/projetos/ragnar"
+              to={paths.projects + '/ragnar'}
               className="inline-block rounded-sm font-semibold text-primary-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 dark:text-primary-300"
             >
-              Conheça o projeto Ragnar
+              {copy.meetRagnar}
             </Link>
           </div>
         </section>
 
         {experienceCards.length > 0 && (
           <section className="max-w-3xl mx-auto mb-16">
-            <h2 className="text-2xl font-bold tracking-tight mb-6">Experiência</h2>
+            <h2 className="text-2xl font-bold tracking-tight mb-6">{copy.experience}</h2>
             <div className="space-y-8">{experienceCards.slice(0, 3)}</div>
             {experienceCards.length > 3 && (
               <details className="mt-6">
                 <summary className="w-fit cursor-pointer rounded-lg border border-gray-200 bg-white px-4 py-3 font-semibold text-primary-700 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500 dark:border-gray-700 dark:bg-gray-800 dark:text-primary-300">
-                  Ver trajetória completa
+                  {copy.fullExperience}
                 </summary>
                 <div className="mt-6 space-y-8">{experienceCards.slice(3)}</div>
               </details>
@@ -76,10 +79,10 @@ export function AboutPage() {
 
         {/* Skills */}
         <section className="max-w-3xl mx-auto mb-16">
-          <h2 className="text-2xl font-bold tracking-tight mb-6">Habilidades</h2>
+          <h2 className="text-2xl font-bold tracking-tight mb-6">{copy.skills}</h2>
           <div className="mb-8 rounded-2xl border border-primary-200 bg-primary-50 p-5 sm:p-6 dark:border-primary-800 dark:bg-primary-900/25">
             <h3 className="mb-4 text-xl font-semibold text-primary-800 dark:text-primary-200">
-              Engenharia de IA generativa
+              {copy.aiSkills}
             </h3>
             <ul className="grid gap-x-6 gap-y-3 text-gray-700 sm:grid-cols-2 dark:text-gray-200">
               {about.aiSkills.map((skill) => (
@@ -94,7 +97,7 @@ export function AboutPage() {
             {about.skills.map((category) => (
               <div key={category.category}>
                 <h3 className="text-lg font-semibold text-primary-600 dark:text-primary-400 mb-3 wrap-break-word">
-                  {category.category}
+                  {locale === 'en-US' ? englishSkills[category.category] ?? category.category : category.category}
                 </h3>
                 <ul className="space-y-2">
                   {category.items.map((skill) => (
@@ -103,7 +106,7 @@ export function AboutPage() {
                       className="text-gray-700 dark:text-gray-200 flex min-h-12 items-center gap-3 rounded-xl border border-gray-200 bg-white px-3 py-2 shadow-sm dark:border-gray-700 dark:bg-gray-800"
                     >
                       <SkillIcon skill={skill} />
-                      <span className="min-w-0 wrap-break-word">{skill}</span>
+                      <span className="min-w-0 wrap-break-word">{locale === 'en-US' ? englishSkills[skill] ?? skill : skill}</span>
                     </li>
                   ))}
                 </ul>
@@ -114,7 +117,7 @@ export function AboutPage() {
 
         {about.education.length > 0 && (
           <section className="max-w-3xl mx-auto mb-16">
-            <h2 className="text-2xl font-bold tracking-tight mb-6">Formação</h2>
+            <h2 className="text-2xl font-bold tracking-tight mb-6">{copy.education}</h2>
             <div className="space-y-4">
               {about.education.map((edu, index) => (
                 <div key={index} className="border-l-2 border-accent/60 pl-5 sm:pl-6 dark:border-accent-light/70">

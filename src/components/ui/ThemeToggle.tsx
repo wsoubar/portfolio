@@ -1,13 +1,15 @@
+import { useLocale } from '../../i18n/locale'
 import { useThemeStore } from '../../store/theme'
 
 export function ThemeToggle() {
+  const { copy } = useLocale()
   const { theme, toggleTheme } = useThemeStore()
 
   return (
     <button
       onClick={toggleTheme}
       className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-      aria-label="Alternar tema"
+      aria-label={copy.theme}
     >
       {theme === 'light' ? (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

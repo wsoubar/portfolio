@@ -1,9 +1,11 @@
+import { useLocale } from '../../i18n/locale'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Button } from '../ui/Button'
 import { Avatar } from '../ui/Avatar'
 import { useAbout } from '../../hooks/useAbout'
 
 export function Hero() {
+  const { copy, paths } = useLocale()
   const about = useAbout()
   const reduceMotion = useReducedMotion()
 
@@ -23,17 +25,17 @@ export function Hero() {
               {about.name}
             </h1>
             <p className="mb-3 text-xl font-semibold leading-snug text-gray-800 sm:text-2xl dark:text-gray-100">
-              Arquiteto de Sistemas
+              {about.role}
             </p>
             <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg md:mx-0 dark:text-gray-300">
-              Lidero a modernização de sistemas legados e uso IA generativa para apoiar a análise técnica e as decisões de arquitetura. Em projetos pessoais, estudo engenharia de IA aplicada.
+              {copy.heroIntro}
             </p>
             <div className="flex flex-wrap justify-center gap-3 md:justify-start">
-              <Button href="/projetos" variant="primary" newTab={false} className="justify-center shadow-lg shadow-primary-600/25">
-                Ver Projetos
+              <Button href={paths.projects} variant="primary" newTab={false} className="justify-center shadow-lg shadow-primary-600/25">
+                {copy.viewProjects}
               </Button>
-              <Button href="/contato" variant="secondary" className="justify-center shadow-md shadow-gray-900/10 dark:shadow-black/25">
-                Entrar em Contato
+              <Button href={paths.contact} variant="secondary" className="justify-center shadow-md shadow-gray-900/10 dark:shadow-black/25">
+                {copy.getInTouch}
               </Button>
             </div>
           </div>

@@ -1,8 +1,10 @@
+import { useLocale } from '../i18n/locale'
 import { motion } from 'framer-motion'
 import { SocialLink } from '../components/ui/SocialIcon'
 import { useSocials } from '../hooks/useAbout'
 
 export function ContactPage() {
+  const { copy } = useLocale()
   const socials = useSocials()
   const email = socials.find((social) => social.url.startsWith('mailto:'))
   const otherSocials = socials.filter((social) => !social.url.startsWith('mailto:'))
@@ -16,11 +18,11 @@ export function ContactPage() {
         transition={{ duration: 0.5 }}
         className="mx-auto max-w-2xl rounded-3xl border border-gray-200 bg-white px-5 py-10 text-center shadow-xl shadow-primary-900/5 sm:px-12 sm:py-14 dark:border-gray-700 dark:bg-gray-800 dark:shadow-black/20"
       >
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Vamos conversar?</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">{copy.talk}</h1>
         <p className="mb-8 text-lg text-gray-600 dark:text-gray-400 sm:text-xl">
           {socials.length > 0
-            ? 'Entre em contato para conversar sobre arquitetura de sistemas, modernização de aplicações e IA generativa aplicada.'
-            : 'Os canais de contato serão disponibilizados em breve.'}
+            ? copy.projectIntro
+            : copy.noContact}
         </p>
 
         {email && (

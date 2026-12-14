@@ -1,3 +1,5 @@
+import { tagLabel, useLocale } from '../../i18n/locale'
+import { englishProjects } from '../../data/projects.en-US'
 import { ProjectImage } from './ProjectImage'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -9,12 +11,16 @@ interface ProjectCardProps {
   catalog?: boolean
 }
 
-export function ProjectCard({ project, catalog = false }: ProjectCardProps) {
+export function ProjectCard({ project: originalProject, catalog = false }: ProjectCardProps) {
+  const { locale, paths } = useLocale()
+  const project = locale === 'en-US'
+    ? { ...originalProject, ...englishProjects[originalProject.id] }
+    : originalProject
   const tags = (
     <>
       {project.tags.slice(0, 3).map((tag) => (
         <Badge key={tag} variant="default">
-          {tag}
+          {tagLabel(tag, locale)}
         </Badge>
       ))}
       {project.tags.length > 3 && (
@@ -30,7 +36,7 @@ export function ProjectCard({ project, catalog = false }: ProjectCardProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <Link to={`/projetos/${project.id}`} className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary-600">
+      <Link to={`${paths.projects}/${project.id}`} className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-primary-600">
         {catalog ? (
           <div className="flex h-full flex-col gap-3 p-4">
             <div className="relative overflow-hidden rounded-lg">

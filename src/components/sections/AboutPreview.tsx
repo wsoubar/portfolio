@@ -1,8 +1,10 @@
+import { useLocale } from '../../i18n/locale'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAbout } from '../../hooks/useAbout'
 
 export function AboutPreview() {
+  const { copy, paths } = useLocale()
   const about = useAbout()
 
   return (
@@ -14,7 +16,7 @@ export function AboutPreview() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <h2 className="text-2xl font-bold tracking-tight mb-6 md:text-3xl">Sobre Mim</h2>
+          <h2 className="text-2xl font-bold tracking-tight mb-6 md:text-3xl">{copy.aboutMe}</h2>
 
           <div>
             <div className="space-y-4 text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
@@ -25,10 +27,10 @@ export function AboutPreview() {
 
             <div className="mt-7">
               <Link
-                to="/sobre"
+                to={paths.about}
                 className="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium transition-colors"
               >
-                Saiba mais sobre mim
+                {copy.aboutMore}
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
